@@ -1,11 +1,7 @@
 main:
   - title: "Work"
     url: /portfolio/
-  - title: "Expertise"
-    url: /#expertise
   - title: "Publications"
     url: /publications/
   - title: "About"
     url: /#about
-  - title: "Contact"
-    url: /#contact
