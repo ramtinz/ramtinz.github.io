@@ -17,15 +17,33 @@ redirect_from:
 
 <style>
 @media (prefers-reduced-motion: no-preference) {
-  .portfolio-card:hover .oculometrics-pupil,
-  .portfolio-card:focus-within .oculometrics-pupil {
-    animation: oculometrics-glance 2.6s ease-in-out 2;
+  .portfolio-card:is(:hover, :focus-within) .oculometrics-pupil {
+    animation: oculometrics-glance 1.35s steps(1, end);
+  }
+
+  .portfolio-card:is(:hover, :focus-within) .toolbox-lid {
+    animation: toolbox-open .95s steps(3, end);
+  }
+
+  .portfolio-card:is(:hover, :focus-within) .toolbox-pixel-cross {
+    animation: toolbox-pixel-pop .95s steps(3, end);
   }
 
   @keyframes oculometrics-glance {
-    0%, 100% { transform: translateX(0); }
-    26%, 43% { transform: translateX(-10px); }
-    64%, 81% { transform: translateX(10px); }
+    0%, 85%, 100% { transform: translate(0, 0); }
+    15% { transform: translate(-11px, 3px); }
+    37% { transform: translateY(6px); }
+    60% { transform: translate(11px, 3px); }
+  }
+
+  @keyframes toolbox-open {
+    0%, 100% { transform: translateY(0); }
+    28%, 64% { transform: translateY(-7px); }
+  }
+
+  @keyframes toolbox-pixel-pop {
+    0%, 17%, 100% { opacity: 0; transform: translateY(0); }
+    42%, 66% { opacity: 1; transform: translateY(-10px); }
   }
 }
 </style>
@@ -43,10 +61,10 @@ redirect_from:
 
 <h2 id="work">Selected work</h2>
 <div class="portfolio-grid">
-<article class="portfolio-card"><svg class="connection-art" viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M141 45V34c0-4 3-7 7-7h24c4 0 7 3 7 7v11"/><rect x="103" y="45" width="114" height="76" rx="11" fill="currentColor" fill-opacity=".08"/><path d="M103 68h114" opacity="0.55"/><path d="M154 80h12v9h9v12h-9v9h-12v-9h-9V89h9z" fill="currentColor" fill-opacity=".08"/><path d="M117 84v12m86-12v12" opacity="0.4"/><circle cx="82" cy="67" r="3" fill="currentColor" stroke="none" opacity="0.65"/><circle cx="239" cy="97" r="3" fill="currentColor" stroke="none" opacity="0.65"/></g></svg><p class="portfolio-tag">Open-source · Clinical ML</p><h3>Medical AI Toolbox (MAIT)</h3><p>An open-source Python framework for developing and validating machine learning models in clinical research.</p><a href="/portfolio/">More about my work →</a></article>
+<article class="portfolio-card"><svg class="connection-art" viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M103 68h114v42a11 11 0 0 1-11 11h-92a11 11 0 0 1-11-11z" fill="currentColor" fill-opacity=".08"/><g class="toolbox-lid"><path d="M141 45V34c0-4 3-7 7-7h24c4 0 7 3 7 7v11"/><path d="M103 68V56a11 11 0 0 1 11-11h92a11 11 0 0 1 11 11v12z" fill="currentColor" fill-opacity=".08"/></g><path class="toolbox-pixel-cross" d="M230 48h4v4h4v4h-4v4h-4v-4h-4v-4h4z" fill="currentColor" stroke="none" opacity="0"/><path d="M154 80h12v9h9v12h-9v9h-12v-9h-9V89h9z" fill="currentColor" fill-opacity=".08"/><path d="M117 84v12m86-12v12" opacity="0.4"/><circle cx="82" cy="67" r="3" fill="currentColor" stroke="none" opacity="0.65"/><circle cx="239" cy="97" r="3" fill="currentColor" stroke="none" opacity="0.65"/></g></svg><p class="portfolio-tag">Open-source · Clinical ML</p><h3>Medical AI Toolbox (MAIT)</h3><p>An open-source Python framework for developing and validating machine learning models in clinical research.</p><a href="/portfolio/">More about my work →</a></article>
 <article class="portfolio-card"><svg class="connection-art" viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M98 102h107M106 52v50" opacity="0.42"/><rect x="118" y="79" width="16" height="23" rx="3" fill="currentColor" fill-opacity=".08"/><rect x="143" y="65" width="16" height="37" rx="3" fill="currentColor" fill-opacity=".08"/><rect x="168" y="48" width="16" height="54" rx="3" fill="currentColor" fill-opacity=".08"/><circle cx="186" cy="64" r="31" fill="currentColor" fill-opacity=".06"/><path d="m208 86 23 23" stroke-width="5"/><path d="M174 70h12m-6-6v12m13-19h10" opacity="0.9"/><circle cx="98" cy="40" r="3" fill="currentColor" stroke="none" opacity="0.65"/></g></svg><p class="portfolio-tag">Explainability · R</p><h3>ExplaineR</h3><p>An R package integrating SHAP-based interpretability for transparent and reproducible medical AI.</p><a href="/portfolio/">Explore selected projects →</a></article>
 <article class="portfolio-card"><svg class="connection-art" viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M128 76h20m21 0h32m-6-5 6 5-6 5" opacity="0.64"/><path d="M82 34h32l14 14v64H82z" fill="currentColor" fill-opacity=".08"/><path d="M114 34v14h14M92 59h25M92 70h20M92 81h17" opacity="0.65"/><path d="M159 64l12 12-12 12-12-12z" fill="currentColor" fill-opacity=".08"/><circle cx="159" cy="76" r="2.6" fill="currentColor" stroke="none" opacity="1"/><path d="M203 34h32l14 14v64h-46z" fill="currentColor" fill-opacity=".08"/><path d="M235 34v14h14" opacity="0.65"/><circle cx="226" cy="79" r="14" opacity="0.7"/><path d="m219 79 5 5 9-10"/></g></svg><p class="portfolio-tag">Industry · Production ML</p><h3>Automated claims AI</h3><p>Development of production ML pipelines for insurance claims processing across multiple European markets.</p></article>
-<article class="portfolio-card"><svg class="connection-art" viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M86 80c18-26 45-39 74-39s56 13 74 39c-18 25-45 38-74 38S104 105 86 80z" fill="currentColor" fill-opacity=".08"/><g class="oculometrics-pupil"><circle cx="160" cy="79" r="25" fill="currentColor" fill-opacity=".15"/><circle cx="160" cy="79" r="12" fill="currentColor" stroke="none" opacity="1"/><circle cx="156" cy="75" r="3.5" fill="#fff" stroke="none"/></g><path d="M97 61l-7-7m22-5-5-9m94 9 5-9m10 17 7-7" opacity="0.65"/><path d="M118 131c23 13 61 13 84 0" opacity=".55" stroke-dasharray="2 6"/><circle cx="118" cy="131" r="3.2" fill="currentColor" stroke="none" opacity="0.65"/><circle cx="160" cy="140" r="3.2" fill="currentColor" stroke="none" opacity="0.65"/><circle cx="202" cy="131" r="3.2" fill="currentColor" stroke="none" opacity="0.65"/></g></svg><p class="portfolio-tag">Research · Human performance</p><h3>Fatigue & oculometrics</h3><p>Research on objective fatigue assessment using eye movement dynamics.</p><a href="/publications/">View publications →</a></article>
+<article class="portfolio-card"><svg class="connection-art" viewBox="0 0 320 150" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M86 80c18-26 45-39 74-39s56 13 74 39c-18 25-45 38-74 38S104 105 86 80z" fill="currentColor" fill-opacity=".08"/><g class="oculometrics-pupil"><circle cx="160" cy="79" r="25" fill="currentColor" fill-opacity=".15"/><circle cx="160" cy="79" r="12" fill="currentColor" stroke="none" opacity="1"/><rect x="154" y="72" width="5" height="5" fill="#fff" stroke="none"/></g><path d="M97 61l-7-7m22-5-5-9m94 9 5-9m10 17 7-7" opacity="0.65"/><path d="M118 131c23 13 61 13 84 0" opacity=".55" stroke-dasharray="2 6"/><rect x="115" y="128" width="6" height="6" fill="currentColor" stroke="none" opacity="0.65"/><rect x="157" y="137" width="6" height="6" fill="currentColor" stroke="none" opacity="0.65"/><rect x="199" y="128" width="6" height="6" fill="currentColor" stroke="none" opacity="0.65"/></g></svg><p class="portfolio-tag">Research · Human performance</p><h3>Fatigue & oculometrics</h3><p>Research on objective fatigue assessment using eye movement dynamics.</p><a href="/publications/">View publications →</a></article>
 </div>
 
 <h2 id="about">Research foundations. Industry experience.</h2>
