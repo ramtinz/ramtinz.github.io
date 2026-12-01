@@ -68,3 +68,215 @@ html[data-theme="dark"] .connection-art {color:#87bec8;}
  @keyframes orbit-drift {50% {transform:rotate(12deg);}}
 }
 @media(max-width:640px) {.portfolio-card:nth-last-child(2)::after {display:block;}.connection-art {height:110px;}}
+
+/* Homepage: give the introduction, expertise, and project work distinct roles. */
+.page__content:has(> .portfolio-hero) {
+  --portfolio-accent: #245d67;
+  --portfolio-on-accent: #fff;
+  --portfolio-surface: #f1f5f4;
+  --portfolio-art-surface: #e6f0ee;
+  --portfolio-rule: #cbd9d7;
+  --portfolio-heading-start: #000;
+  --portfolio-heading-end: #666;
+}
+
+html[data-theme="dark"] .page__content:has(> .portfolio-hero) {
+  --portfolio-accent: #a6d4df;
+  --portfolio-on-accent: #181818;
+  --portfolio-surface: #272d30;
+  --portfolio-art-surface: #303e43;
+  --portfolio-rule: #46575c;
+  --portfolio-heading-start: #fff;
+  --portfolio-heading-end: #9b9b9b;
+}
+
+.portfolio-hero {
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 2.5rem;
+  border-color: var(--portfolio-rule);
+}
+
+.portfolio-hero::before {
+  content: "";
+  display: block;
+  width: 2rem;
+  height: 2px;
+  margin-bottom: 1.5rem;
+  background: var(--portfolio-accent);
+}
+
+.portfolio-hero h1 {
+  max-width: 24ch;
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -.05em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .portfolio-hero h1 {
+      background: linear-gradient(90deg, var(--portfolio-heading-start), var(--portfolio-heading-end));
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+.page__content > .portfolio-hero p,
+.page__content:has(> .portfolio-hero) > p {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+.page__content .portfolio-hero .portfolio-lead {
+  max-width: min(60ch, 42rem);
+  margin-bottom: 1.5rem;
+  font-size: 1.125rem !important;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.portfolio-hero .portfolio-actions {
+  align-items: center;
+  gap: .75rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.page__content .portfolio-hero .portfolio-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .5rem 0;
+  border: 0;
+  border-radius: .5rem;
+  color: var(--portfolio-accent);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.page__content .portfolio-hero .portfolio-actions a:first-child {
+  padding-inline: .75rem;
+  background: var(--portfolio-accent);
+  color: var(--portfolio-on-accent);
+  text-decoration: none;
+}
+
+.page__content .portfolio-hero .portfolio-actions a:first-child:hover {
+  background: color-mix(in srgb, var(--portfolio-accent), var(--portfolio-on-accent) 10%);
+}
+
+.page__content .portfolio-hero .portfolio-actions a:active {
+  transform: translateY(1px);
+}
+
+.page__content:has(> .portfolio-hero) a:focus-visible {
+  outline: 2px solid var(--portfolio-accent);
+  outline-offset: 4px;
+}
+
+.page__content:has(> .portfolio-hero) > h2 {
+  margin: 3rem 0 1rem;
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+  scroll-margin-top: 5rem;
+}
+
+:is(#expertise + p, #work) + .portfolio-grid {
+  gap: 1rem;
+  margin: 1.5rem 0 3rem;
+}
+
+:is(#expertise + p, #work) + .portfolio-grid .portfolio-card {
+  padding: 1rem;
+  border-color: var(--portfolio-rule);
+  border-radius: 1rem;
+  background: var(--portfolio-surface);
+}
+
+:is(#expertise + p, #work) + .portfolio-grid .portfolio-card::after {
+  display: none;
+}
+
+:is(#expertise + p, #work) + .portfolio-grid .portfolio-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+:is(#expertise + p, #work) + .portfolio-grid .portfolio-card p {
+  font-size: .875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+#expertise + p + .portfolio-grid .portfolio-card {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-content: start;
+  column-gap: .75rem;
+}
+
+#expertise + p + .portfolio-grid .portfolio-card > :not(.connection-art) {
+  grid-column: 2;
+}
+
+#expertise + p + .portfolio-grid .connection-art {
+  grid-area: 1 / 1 / span 3;
+  height: 3.5rem;
+  margin: 0;
+  border-radius: .5rem;
+  background: var(--portfolio-art-surface);
+}
+
+#work + .portfolio-grid .portfolio-card {
+  display: flex;
+  flex-direction: column;
+  padding: .75rem .75rem 1rem;
+}
+
+#work + .portfolio-grid .connection-art {
+  height: 7rem;
+  margin: 0 0 1rem;
+  border-radius: .25rem;
+  background: var(--portfolio-art-surface);
+}
+
+#work + .portfolio-grid .portfolio-card > :not(.connection-art) {
+  margin-inline: .5rem;
+}
+
+#work + .portfolio-grid .portfolio-tag {
+  margin-bottom: .5rem;
+  color: var(--portfolio-accent);
+  font-size: .75rem !important;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 1;
+}
+
+#work + .portfolio-grid .portfolio-card > a {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: .5rem;
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-hero .portfolio-actions a {
+    transition: background-color .3s cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+@media (max-width: 52rem) {
+  #expertise + p + .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+}
