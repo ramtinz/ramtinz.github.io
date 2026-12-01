@@ -3,9 +3,9 @@ main:
     url: /portfolio/
   - title: "Expertise"
     url: /#expertise
-  - title: "About"
-    url: /#about
   - title: "Publications"
     url: /publications/
+  - title: "About"
+    url: /#about
   - title: "Contact"
     url: /#contact
