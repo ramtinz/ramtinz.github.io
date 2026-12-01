@@ -69,6 +69,15 @@ html[data-theme="dark"] .connection-art {color:#87bec8;}
 }
 @media(max-width:640px) {.portfolio-card:nth-last-child(2)::after {display:block;}.connection-art {height:110px;}}
 
+:root {
+  --global-bg-color: #f5f7f6;
+}
+
+html[data-theme="dark"] {
+  --global-bg-color: #171d20;
+  --global-footer-bg-color: var(--global-bg-color);
+}
+
 /* Homepage: give the introduction, expertise, and project work distinct roles. */
 .page__content:has(> .portfolio-hero) {
   --portfolio-accent: #245d67;
@@ -91,6 +100,8 @@ html[data-theme="dark"] .page__content:has(> .portfolio-hero) {
 }
 
 .portfolio-hero {
+  position: relative;
+  isolation: isolate;
   padding: clamp(1.5rem, 3vw, 2.5rem) 0 2.5rem;
   border-color: var(--portfolio-rule);
 }
@@ -102,6 +113,35 @@ html[data-theme="dark"] .page__content:has(> .portfolio-hero) {
   height: 2px;
   margin-bottom: 1.5rem;
   background: var(--portfolio-accent);
+}
+
+@supports (mask-image: radial-gradient(black, transparent)) {
+  @media (forced-colors: none) {
+    .portfolio-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto auto;
+      z-index: -1;
+      width: min(52%, 20rem);
+      height: 12rem;
+      background-image:
+        linear-gradient(to right, currentColor 1px, transparent 1px),
+        linear-gradient(to bottom, currentColor 1px, transparent 1px);
+      background-size: 1.25rem 1.25rem;
+      color: var(--portfolio-accent);
+      opacity: .25;
+      mask-image: radial-gradient(ellipse 85% 90% at 92% 10%, #000 4%, transparent 76%);
+      pointer-events: none;
+    }
+  }
+}
+
+@media (max-width: 40rem) {
+  .portfolio-hero::after {
+    width: 40%;
+    height: 7.5rem;
+    opacity: .18;
+  }
 }
 
 .portfolio-hero h1 {
