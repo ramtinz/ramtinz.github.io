@@ -93,10 +93,10 @@
     const ink = '#8edbc3';
     const palette = { t: ink, s: '#559d8e', e: '#fff4df', p: sky, c: '#f1a4ad', d: '#d9f3e7' };
     const obstacleTypes = [
-      { label: 'NaN', width: 29, height: 19, color: '#f4c884', joke: 'That value was NaN. So was the landing.' },
-      { label: '404', width: 31, height: 23, color: '#efa4b3', joke: '404: Landing not found.' },
-      { label: 'OOM', width: 32, height: 25, color: '#b6c8fb', joke: 'Out of memory. Tiny arms, limited RAM.' },
-      { label: 'CSV', width: 30, height: 20, color: '#b9daa0', joke: 'The CSV had a surprise delimiter.' }
+      { kind: 'review', label: 'REV 2', width: 40, height: 23, color: '#f4c884', joke: 'Reviewer 2 wants the jump repeated with a larger dinosaur.' },
+      { kind: 'file', label: 'FINAL_v7', width: 50, height: 24, color: '#b9daa0', joke: 'The file was called FINAL_v7. That was its first lie.' },
+      { kind: 'meeting', label: '5 MIN', width: 40, height: 24, color: '#efa4b3', joke: 'The five-minute meeting had breakout rooms.' },
+      { kind: 'progress', label: '99%', width: 46, height: 20, color: '#b6c8fb', joke: 'The last 1% has its own roadmap.' }
     ];
     let elapsed = 0;
     let distance = 0;
@@ -137,16 +137,34 @@
       ctx.fillRect(Math.round(px + frontFoot), Math.round(feetY - 2), 3, stride ? 8 : 6);
       ctx.fillRect(Math.round(px + frontFoot), Math.round(feetY + (stride ? 4 : 2)), 6, 2);
 
-      ctx.font = 'bold 11px monospace';
+      ctx.font = 'bold 9px monospace';
       ctx.textAlign = 'center';
       for (const obstacle of obstacles) {
         const x = Math.round(obstacle.x);
         const top = ground - obstacle.height;
+        const width = obstacle.width;
         ctx.fillStyle = obstacle.color;
-        ctx.fillRect(x + 2, top, obstacle.width - 4, 2);
-        ctx.fillRect(x, top + 2, obstacle.width, obstacle.height - 2);
+        ctx.fillRect(x + 2, top + 2, width - 4, obstacle.height - 2);
+        ctx.fillRect(x, top + 5, width, obstacle.height - 5);
         ctx.fillStyle = sky;
-        ctx.fillText(obstacle.label, x + obstacle.width / 2, ground - 4);
+        if (obstacle.kind === 'meeting') {
+          ctx.fillRect(x + 8, top + 1, 3, 5);
+          ctx.fillRect(x + width - 11, top + 1, 3, 5);
+          ctx.fillRect(x + 3, top + 8, width - 6, 1);
+        } else if (obstacle.kind === 'file') {
+          ctx.fillRect(x + width - 9, top + 2, 8, 3);
+          ctx.fillRect(x + width - 5, top + 5, 5, 2);
+          ctx.fillText('.csv', x + width / 2, ground - 3);
+        } else if (obstacle.kind === 'review') {
+          ctx.fillRect(x + width / 2 - 6, top + 2, 12, 4);
+        } else {
+          ctx.fillRect(x + 5, ground - 6, width - 10, 3);
+          ctx.fillStyle = obstacle.color;
+          ctx.fillRect(x + width - 8, ground - 6, 3, 3);
+          ctx.fillStyle = sky;
+        }
+        const labelY = obstacle.kind === 'file' || obstacle.kind === 'progress' ? 10 : 4;
+        ctx.fillText(obstacle.label, x + width / 2, ground - labelY);
       }
 
       ctx.fillStyle = '#e5f4ed';
