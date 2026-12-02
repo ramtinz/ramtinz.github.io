@@ -15,6 +15,33 @@ redirect_from:
 <div class="portfolio-actions"><a href="/portfolio/">Explore my work →</a><a href="mailto:ramtin.zargari@gmail.com">Get in touch</a></div>
 </section>
 
+<section id="portfolio-terminal" class="portfolio-terminal" aria-label="Portfolio terminal" hidden>
+  <div class="terminal-title">ramtin@portfolio: ~</div>
+  <div class="terminal-screen">
+    <div class="terminal-log" role="log" aria-label="Command history"></div>
+    <div class="terminal-demo" aria-hidden="true" hidden>
+      <span class="terminal-prompt">ramtin@portfolio:~$</span> <span class="terminal-typing"></span>
+    </div>
+    <form class="terminal-form">
+      <span class="terminal-prompt" aria-hidden="true">ramtin@portfolio:~$</span>
+      <div class="terminal-entry">
+        <input aria-label="Terminal command" placeholder=" " enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120">
+        <span class="terminal-cursor" aria-hidden="true"></span>
+      </div>
+      <button type="submit">Run</button>
+    </form>
+  </div>
+  <div class="terminal-shortcuts" role="group" aria-label="Command shortcuts">
+    <button type="button" data-command="whoami">whoami</button>
+    <button type="button" data-command="ls">ls</button>
+    <button type="button" data-command="cat about.txt">cat about.txt</button>
+    <button type="button" data-command="cat signature.txt">cat signature.txt</button>
+    <button type="button" data-command="help">help</button>
+  </div>
+</section>
+
+<script src="{{ '/assets/js/portfolio-terminal.js' | relative_url }}" defer></script>
+
 <style>
 @media (prefers-reduced-motion: no-preference) {
   .portfolio-card:is(:hover, :focus-within) .oculometrics-pupil {
