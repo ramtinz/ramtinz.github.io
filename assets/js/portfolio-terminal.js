@@ -12,8 +12,19 @@
   const responses = new Map([
     ['whoami', 'ramtin'],
     ['pwd', '/home/ramtin'],
-    ['cat about.txt', 'Senior AI/ML architect and research scientist.'],
-    ['help', 'whoami · pwd · ls · cat about.txt · cat signature.txt · clear']
+    ['cat about.txt', 'I’m an AI/ML architect and research scientist with over 10 years of experience in Denmark across academic research and industry.\n\nI design, integrate, and operate AI models within larger software and cloud systems.\n\nI’m open to board, scientific committee, and technical advisory roles.'],
+    ['cat .assumptions', '“It works” is the start of the investigation.'],
+    ['nvidia-smi', 'NVIDIA-SMI\nGPU 0  NVIDIA H100 80GB\nMemory usage  42 MiB / 81920 MiB\nGPU utilization  1%\n\nProcesses\nPID 42  blinking-cursor  42 MiB\n\nSimulated telemetry. The cursor insisted on dedicated hardware.'],
+    ['kubectl get pods', 'baseline           1/1  Running\ncuriosity          1/1  Running\nabsolute-certainty 0/1  Pending'],
+    ['git status', 'On branch main\nYour branch is ahead of origin/main by 3 questions.\nWorking tree clean.'],
+    ['pytest', '11 passed, 1 xfailed\nXFAIL test_meaning_of_life: acceptance criteria still under discussion.'],
+    ['pip list', 'numpy          installed\npandas         installed\nscikit-learn   installed\ncertainty      no compatible version found'],
+    ['jupyter lab', 'Notebook opened. Cell [1] runs. Cell [37] knows why.'],
+    ['uptime', '10+ years in Denmark. Curiosity still running.'],
+    ['man ramtin', 'SYNOPSIS\nAsk a question. Check the baseline. Ask a better question.'],
+    ['find . -name meaning', './work_in_progress/meaning'],
+    ['sudo', 'Permission denied. Confidence is not a credential.'],
+    ['help', 'Explore: whoami · pwd · ls · cat about.txt · cat signature.txt\nEngineering: nvidia-smi · kubectl get pods · git status · pytest · pip list · jupyter lab\nShell: ls -a · uptime · man ramtin · sudo · clear']
   ]);
   let demoTimer;
   let demoFinished = false;
@@ -33,7 +44,7 @@
 
     const result = document.createElement('div');
     result.className = 'terminal-result';
-    if (command === 'ls') {
+    if (['ls', 'ls -a', 'ls -la', 'ls -al'].includes(command)) {
       for (const [label, url] of [['work/', '/portfolio/'], ['publications/', '/publications/']]) {
         const link = document.createElement('a');
         link.href = url;
@@ -41,6 +52,7 @@
         result.append(link, '  ');
       }
       result.append('about.txt  signature.txt');
+      if (command !== 'ls') result.append('  .assumptions');
     } else if (command === 'cat signature.txt') {
       const persian = document.createElement('bdi');
       persian.lang = 'fa';
