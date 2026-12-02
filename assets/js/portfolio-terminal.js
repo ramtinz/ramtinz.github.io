@@ -85,7 +85,10 @@
       '...ttttttt.....',
       '....tt..tt.....'
     ];
-    const palette = { t: '#78cfc0', f: '#3e887e', h: '#ffcf83', e: '#102326', o: '#ffcf83' };
+    const paper = '#f2f2ef';
+    const ink = '#292b2a';
+    const shade = '#666b67';
+    const palette = { t: ink, f: shade, h: ink, e: paper, o: shade };
     let elapsed = 0;
     let distance = 0;
     let jumpHeight = 0;
@@ -98,15 +101,15 @@
       const px = Math.min(115, 24 + elapsed * 108);
       const py = ground - 33 - jumpHeight;
       const stride = game.dataset.state === 'running' && jumpHeight === 0 && Math.floor(elapsed * 9) % 2;
-      ctx.fillStyle = '#132327';
+      ctx.fillStyle = paper;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#28484d';
-      for (let x = 0; x < canvas.width; x += 16) {
-        for (let y = 16; y < ground; y += 16) ctx.fillRect(x, y, 1, 1);
+      ctx.fillStyle = shade;
+      ctx.fillRect(0, ground, canvas.width, 1);
+      const groundOffset = Math.floor(distance) % 53;
+      for (let x = -groundOffset; x < canvas.width; x += 53) {
+        ctx.fillRect(x + 7, ground + 5, 3, 1);
+        ctx.fillRect(x + 19, ground + 9, 1, 1);
       }
-      ctx.fillStyle = '#3e6766';
-      ctx.fillRect(0, ground, canvas.width, 2);
-      for (let x = 18 - distance % 36; x < canvas.width; x += 36) ctx.fillRect(x, ground + 8, 11, 2);
 
       for (const [row, line] of sprite.entries()) {
         for (const [col, pixel] of [...line].entries()) {
@@ -121,17 +124,17 @@
 
       for (const rock of rocks) {
         const x = Math.round(rock.x);
-        ctx.fillStyle = '#c99b66';
+        ctx.fillStyle = ink;
         ctx.fillRect(x, ground - rock.height + 5, rock.width, rock.height - 5);
         ctx.fillRect(x + 4, ground - rock.height, rock.width - 8, 5);
-        ctx.fillStyle = '#ffcf83';
-        ctx.fillRect(x + 4, ground - rock.height + 3, 4, 5);
+        ctx.fillStyle = shade;
+        ctx.fillRect(x + 4, ground - rock.height + 5, 3, 4);
       }
 
-      ctx.fillStyle = '#d7efea';
-      ctx.font = '12px monospace';
+      ctx.fillStyle = ink;
+      ctx.font = 'bold 15px monospace';
       ctx.textAlign = 'right';
-      ctx.fillText('SCORE ' + String(Math.floor(distance / 20)).padStart(4, '0'), canvas.width - 12, 19);
+      ctx.fillText(String(Math.floor(distance / 20)).padStart(5, '0'), canvas.width - 14, 21);
     }
 
     function tick(now) {
