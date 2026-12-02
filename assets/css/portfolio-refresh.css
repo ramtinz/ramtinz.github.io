@@ -343,3 +343,159 @@ html[data-theme="dark"] .page__content:has(> .portfolio-hero) {
     grid-template-columns: 1fr;
   }
 }
+
+.portfolio-terminal {
+  --terminal-bg: #10191c;
+  --terminal-bar: #172529;
+  --terminal-border: #415b60;
+  --terminal-text: #e2eeee;
+  --terminal-accent: #9ad8cb;
+  margin: 2rem 0 3rem;
+  overflow: hidden;
+  border: 1px solid var(--terminal-border);
+  border-radius: .75rem;
+  background: var(--terminal-bg);
+  color: var(--terminal-text);
+  font: .875rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+  color-scheme: dark;
+}
+
+.terminal-title,
+.terminal-shortcuts {
+  padding: .65rem 1rem;
+  background: var(--terminal-bar);
+}
+
+.terminal-title {
+  border-bottom: 1px solid var(--terminal-border);
+  color: var(--terminal-accent);
+}
+
+.terminal-screen {
+  padding: .9rem 1rem;
+}
+
+.terminal-log {
+  max-height: 12rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.terminal-command:not(:first-child) {
+  margin-top: .55rem;
+}
+
+.terminal-prompt,
+.page__content .portfolio-terminal .terminal-log a {
+  color: var(--terminal-accent);
+}
+
+.terminal-result {
+  white-space: pre-line;
+}
+
+.terminal-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: .4rem 0 0;
+  padding: 0;
+  background: transparent;
+}
+
+.terminal-entry {
+  position: relative;
+  flex: 1 1 4ch;
+}
+
+.terminal-entry input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: .3rem .1rem;
+  border: 0;
+  border-bottom: 1px solid var(--terminal-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  caret-color: var(--terminal-accent);
+}
+
+.terminal-cursor {
+  display: none;
+  position: absolute;
+  top: .48rem;
+  left: .1rem;
+  width: .56em;
+  height: 1em;
+  pointer-events: none;
+  background: var(--terminal-accent);
+}
+
+.terminal-entry input:placeholder-shown:not(:focus) + .terminal-cursor {
+  display: block;
+}
+
+.terminal-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  border-top: 1px solid var(--terminal-border);
+}
+
+.portfolio-terminal button {
+  min-height: 2rem;
+  padding: .2rem .55rem;
+  border: 1px solid var(--terminal-border);
+  border-radius: .35rem;
+  background: transparent;
+  color: var(--terminal-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.portfolio-terminal button:hover {
+  background: var(--terminal-border);
+  color: #fff;
+}
+
+.portfolio-terminal :is(button, input):focus-visible {
+  outline: 2px solid var(--terminal-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminal-cursor,
+  .terminal-typing::after {
+    animation: terminal-blink 1s steps(2, start) 4;
+  }
+
+  .terminal-typing::after {
+    content: "";
+    display: inline-block;
+    width: .56em;
+    height: .9em;
+    background: var(--terminal-accent);
+    vertical-align: -.1em;
+  }
+
+  @keyframes terminal-blink {
+    50% { opacity: 0; }
+  }
+}
+
+@media (max-width: 40rem) {
+  .terminal-title,
+  .terminal-screen,
+  .terminal-shortcuts {
+    padding-inline: .75rem;
+  }
+
+  .terminal-shortcuts button {
+    min-height: 2.5rem;
+  }
+}
