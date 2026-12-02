@@ -92,7 +92,7 @@
     const groundInk = '#3e5e60';
     const ink = '#8edbc3';
     const palette = { t: ink, s: '#559d8e', e: '#fff4df', p: sky, c: '#f1a4ad', d: '#d9f3e7' };
-    const obstaclePalette = {'y': '#ffd97b', 'o': '#ef925c', 'e': '#fff4df', 'k': '#182026', 'b': '#ab744c', 'r': '#ed9cad', 'p': '#a99be7', 'w': '#c4d2da', 'm': '#8ee4c8'};
+    const obstaclePalette = {'y': '#ffd97b', 'o': '#ef925c', 'e': '#fff4df', 'k': '#182026', 'b': '#ab744c', 'r': '#ed9cad', 'p': '#a99be7', 'w': '#c4d2da', 'm': '#8ee4c8', 'q': '#d4ad87', 'n': '#805c54', 'v': '#a95778'};
     const obstacleTypes = [
       {
         name: 'a rubber duck',
@@ -143,23 +143,71 @@
           '..pppppppp..',
           '....w..w....'
         ]
+      },
+      {
+        name: 'a mole',
+        motion: 'peek',
+        pixels: [
+          '...nnnn...',
+          '..nqqqqn..',
+          '.nqkqqkqn.',
+          '.nqqrrqqn.',
+          '.nnqqqqnn.',
+          '..nnnnnn..',
+          '.bnnbbnnb.',
+          'bbbbbbbbbb'
+        ]
+      },
+      {
+        name: 'a wiggly worm',
+        pixels: [
+          '.......rrr..',
+          '......rrkrr.',
+          '.rr..rrvrrrr',
+          'rrvrrrvrrrrr',
+          '.rrrrrrrrrr.'
+        ],
+        alternate: [
+          '.......rrr..',
+          '..rr..rrkrr.',
+          '.rrvr.rvr.rr',
+          'rrvrrrvrrrrr',
+          '.rrrrrrrrrr.'
+        ]
       }
     ].map(obstacle => ({ ...obstacle, width: obstacle.pixels[0].length * 3, height: obstacle.pixels.length * 3 }));
     let elapsed = 0;
     let distance = 0;
     let jumpHeight = 0;
     let velocity = 0;
-    let nextSpawn = .9;
-    let obstacleIndex = 0;
+    let distanceUntilSpawn = 160;
+    let order = [];
+    let lastObstacle = null;
     let previousFrame = null;
     let obstacles = [];
 
-    function paintSprite(pixels, colors, x, y) {
+    function takeObstacleType() {
+      if (!order.length) {
+        order = [...obstacleTypes];
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        if (order.at(-1) === lastObstacle) {
+          [order[0], order[order.length - 1]] = [order.at(-1), order[0]];
+        }
+      }
+      lastObstacle = order.pop();
+      return lastObstacle;
+    }
+
+    function paintSprite(pixels, colors, x, y, baseline = canvas.height) {
       for (const [row, line] of pixels.entries()) {
         for (const [col, pixel] of [...line].entries()) {
-          if (!colors[pixel]) continue;
+          const top = Math.round(y + row * 3);
+          if (!colors[pixel] || top >= baseline) continue;
           ctx.fillStyle = colors[pixel];
-          ctx.fillRect(Math.round(x + col * 3), Math.round(y + row * 3), 3, 3);
+          ctx.fillRect(Math.round(x + col * 3), top, 3, Math.min(3, baseline - top));
         }
       }
     }
@@ -189,7 +237,9 @@
       ctx.fillRect(Math.round(px + frontFoot), Math.round(feetY + (stride ? 4 : 2)), 6, 2);
 
       for (const obstacle of obstacles) {
-        paintSprite(obstacle.pixels, obstaclePalette, obstacle.x, ground - obstacle.height);
+        const curled = Math.floor((elapsed + obstacle.phase) * 5) % 2;
+        const pixels = obstacle.alternate && curled ? obstacle.alternate : obstacle.pixels;
+        paintSprite(pixels, obstaclePalette, obstacle.x, ground - obstacle.height + obstacle.dip, ground);
       }
 
       ctx.fillStyle = '#e5f4ed';
@@ -203,23 +253,29 @@
       const dt = previousFrame === null ? 0 : Math.min((now - previousFrame) / 1000, .035);
       previousFrame = now;
       elapsed += dt;
-      const advance = (178 + Math.min(elapsed * 5, 125)) * dt;
+      const speed = 178 + Math.min(elapsed * 5, 125);
+      const advance = speed * dt;
       distance += advance;
       if (jumpHeight > 0 || velocity > 0) {
         jumpHeight = Math.max(0, jumpHeight + velocity * dt);
         velocity = jumpHeight > 0 ? velocity - 1120 * dt : 0;
       }
 
-      if (elapsed >= nextSpawn) {
-        obstacles.push({ ...obstacleTypes[obstacleIndex], x: canvas.width });
-        obstacleIndex = (obstacleIndex + 1) % obstacleTypes.length;
-        nextSpawn = elapsed + 1.15 + Math.random() * .55;
+      distanceUntilSpawn -= advance;
+      if (distanceUntilSpawn <= 0) {
+        obstacles.push({ ...takeObstacleType(), x: canvas.width, phase: Math.random() * 2, dip: 0 });
+        distanceUntilSpawn += Math.max(184, speed * .84) + Math.random() * 145;
       }
-      for (const obstacle of obstacles) obstacle.x -= advance;
+      for (const obstacle of obstacles) {
+        obstacle.x -= advance;
+        if (obstacle.motion === 'peek') {
+          obstacle.dip = Math.round(3 + 3 * Math.sin(elapsed * 7 + obstacle.phase));
+        }
+      }
       obstacles = obstacles.filter(obstacle => obstacle.x + obstacle.width > 0);
 
       const px = Math.min(115, 24 + elapsed * 108);
-      const hit = obstacles.find(obstacle => px + 42 > obstacle.x + 2 && px + 13 < obstacle.x + obstacle.width - 2 && jumpHeight + 4 < obstacle.height);
+      const hit = obstacles.find(obstacle => px + 42 > obstacle.x + 2 && px + 13 < obstacle.x + obstacle.width - 2 && jumpHeight + 4 < obstacle.height - obstacle.dip);
       if (hit) {
         game.dataset.state = 'over';
         button.textContent = 'Run again';
@@ -239,8 +295,9 @@
       distance = 0;
       jumpHeight = 0;
       velocity = 0;
-      nextSpawn = .9;
-      obstacleIndex = 0;
+      distanceUntilSpawn = 160;
+      order = [];
+      lastObstacle = null;
       previousFrame = null;
       obstacles = [];
       game.dataset.state = 'running';
