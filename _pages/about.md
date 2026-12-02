@@ -40,7 +40,7 @@ redirect_from:
   </div>
 </section>
 
-<script src="{{ '/assets/js/portfolio-terminal.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/portfolio-terminal.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 <style>
 @media (prefers-reduced-motion: no-preference) {
