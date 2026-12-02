@@ -14,7 +14,6 @@
     ['pwd', '/home/ramtin'],
     ['cat about.txt', 'I’m an AI/ML architect and research scientist with over 10 years of experience in Denmark across academic research and industry.\n\nI design, integrate, and operate AI models within larger software and cloud systems.\n\nI’m open to board, scientific committee, and technical advisory roles.'],
     ['cat .assumptions', '“It works” is the start of the investigation.'],
-    ['nvidia-smi', 'NVIDIA-SMI\nGPU 0  NVIDIA H100 80GB\nMemory usage  42 MiB / 81920 MiB\nGPU utilization  1%\n\nProcesses\nPID 42  blinking-cursor  42 MiB\n\nSimulated telemetry. The cursor insisted on dedicated hardware.'],
     ['kubectl get pods', 'baseline           1/1  Running\ncuriosity          1/1  Running\nabsolute-certainty 0/1  Pending'],
     ['git status', 'On branch main\nYour branch is ahead of origin/main by 3 questions.\nWorking tree clean.'],
     ['pytest', '11 passed, 1 xfailed\nXFAIL test_meaning_of_life: acceptance criteria still under discussion.'],
@@ -26,6 +25,24 @@
     ['sudo', 'Permission denied. Confidence is not a credential.'],
     ['help', 'Explore: whoami · pwd · ls · cat about.txt · cat signature.txt\nEngineering: nvidia-smi · kubectl get pods · git status · pytest · pip list · jupyter lab\nShell: ls -a · uptime · man ramtin · sudo · clear']
   ]);
+  const gpuReport = [
+    "+-------------------------------------------------------------------------+",
+    "| NVIDIA-SMI 535.104.05   Driver Version: 535.104.05   CUDA Version: 12.2 |",
+    "+-------------------------+-----------------------+-----------------------+",
+    "| GPU Name       Persist-M| Bus-Id          Disp.A| Volatile Uncorr. ECC  |",
+    "| Temp Perf Pwr:Usage/Cap | Memory-Usage          | GPU-Util  Compute M.  |",
+    "+=========================+=======================+=======================+",
+    "| 0  NVIDIA H100 80GB  On | 00000000:01:00.0 Off  | 0                     |",
+    "| 31C  P8     62W / 700W  | 42MiB / 81920MiB      | 1%        Default     |",
+    "+-------------------------+-----------------------+-----------------------+",
+    "",
+    "+-------------------------------------------------------------------------+",
+    "| Processes:                                                              |",
+    "| GPU | PID    | Type  | Process name                      | GPU Memory   |",
+    "+=========================================================================+",
+    "| 0   | 42     | C     | blinking-cursor                   | 42MiB        |",
+    "+-------------------------------------------------------------------------+"
+  ].join('\n');
   let demoTimer;
   let demoFinished = false;
 
@@ -53,6 +70,16 @@
       }
       result.append('about.txt  signature.txt');
       if (command !== 'ls') result.append('  .assumptions');
+    } else if (command === 'nvidia-smi') {
+      const report = document.createElement('pre');
+      report.className = 'terminal-gpu-report';
+      report.tabIndex = 0;
+      report.setAttribute('aria-label', 'Simulated GPU status and processes');
+      report.textContent = gpuReport;
+      const note = document.createElement('div');
+      note.className = 'terminal-gpu-note';
+      note.textContent = 'Simulated telemetry. The cursor insisted on dedicated hardware.';
+      result.append(report, note);
     } else if (command === 'cat signature.txt') {
       const persian = document.createElement('bdi');
       persian.lang = 'fa';
