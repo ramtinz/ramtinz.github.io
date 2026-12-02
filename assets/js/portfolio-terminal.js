@@ -23,7 +23,7 @@
     ['man ramtin', 'SYNOPSIS\nAsk a question. Check the baseline. Ask a better question.'],
     ['find . -name meaning', './work_in_progress/meaning'],
     ['sudo', 'Permission denied. Confidence is not a credential.'],
-    ['help', 'Explore: whoami · pwd · ls · cat about.txt · cat signature.txt\nEngineering: nvidia-smi · kubectl get pods · git status · pytest · pip list · jupyter lab\nShell: ls -a · uptime · man ramtin · sudo · clear']
+    ['help', 'Explore: whoami · pwd · ls · cat about.txt · cat signature.txt\nEngineering: nvidia-smi · kubectl get pods · git status · pytest · pip list · jupyter lab\nShell: ls -a · uptime · man ramtin · sudo · clear\nGame: dino']
   ]);
   const gpuReport = [
     "+-------------------------------------------------------------------------+",
@@ -46,11 +46,161 @@
   let demoTimer;
   let demoFinished = false;
 
+  function createDinoGame() {
+    const game = document.createElement('div');
+    game.className = 'terminal-dino';
+    game.dataset.state = 'ready';
+
+    const canvas = document.createElement('canvas');
+    canvas.width = 480;
+    canvas.height = 144;
+    canvas.setAttribute('aria-hidden', 'true');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      game.textContent = 'This browser could not draw the dinosaur game.';
+      return game;
+    }
+
+    const controls = document.createElement('div');
+    controls.className = 'terminal-dino-controls';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Start run';
+    const status = document.createElement('span');
+    status.setAttribute('role', 'status');
+    status.textContent = 'Space or tap to jump.';
+    controls.append(button, status);
+    game.append(canvas, controls);
+
+    const ground = 113;
+    const sprite = [
+      '.........h..h..',
+      '........hh.hh..',
+      '......ffttttt..',
+      '.....fffttetto.',
+      '.....fftttttttt',
+      't...tttttttttt.',
+      'tttttttttttt...',
+      '.tttttttttt....',
+      '...ttttttt.....',
+      '....tt..tt.....'
+    ];
+    const palette = { t: '#78cfc0', f: '#3e887e', h: '#ffcf83', e: '#102326', o: '#ffcf83' };
+    let elapsed = 0;
+    let distance = 0;
+    let jumpHeight = 0;
+    let velocity = 0;
+    let nextRock = .9;
+    let previousFrame = null;
+    let rocks = [];
+
+    function paint() {
+      const px = Math.min(115, 24 + elapsed * 108);
+      const py = ground - 33 - jumpHeight;
+      const stride = game.dataset.state === 'running' && jumpHeight === 0 && Math.floor(elapsed * 9) % 2;
+      ctx.fillStyle = '#132327';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#28484d';
+      for (let x = 0; x < canvas.width; x += 16) {
+        for (let y = 16; y < ground; y += 16) ctx.fillRect(x, y, 1, 1);
+      }
+      ctx.fillStyle = '#3e6766';
+      ctx.fillRect(0, ground, canvas.width, 2);
+      for (let x = 18 - distance % 36; x < canvas.width; x += 36) ctx.fillRect(x, ground + 8, 11, 2);
+
+      for (const [row, line] of sprite.entries()) {
+        for (const [col, pixel] of [...line].entries()) {
+          if (!palette[pixel]) continue;
+          ctx.fillStyle = palette[pixel];
+          ctx.fillRect(Math.round(px + col * 3), Math.round(py + row * 3), 3, 3);
+        }
+      }
+      ctx.fillStyle = palette.t;
+      ctx.fillRect(Math.round(px + 12), Math.round(py + 28), 6, stride ? 2 : 5);
+      ctx.fillRect(Math.round(px + 24), Math.round(py + 28), 6, stride ? 5 : 2);
+
+      for (const rock of rocks) {
+        const x = Math.round(rock.x);
+        ctx.fillStyle = '#c99b66';
+        ctx.fillRect(x, ground - rock.height + 5, rock.width, rock.height - 5);
+        ctx.fillRect(x + 4, ground - rock.height, rock.width - 8, 5);
+        ctx.fillStyle = '#ffcf83';
+        ctx.fillRect(x + 4, ground - rock.height + 3, 4, 5);
+      }
+
+      ctx.fillStyle = '#d7efea';
+      ctx.font = '12px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('SCORE ' + String(Math.floor(distance / 20)).padStart(4, '0'), canvas.width - 12, 19);
+    }
+
+    function tick(now) {
+      if (!game.isConnected || game.dataset.state !== 'running') return;
+      const dt = previousFrame === null ? 0 : Math.min((now - previousFrame) / 1000, .035);
+      previousFrame = now;
+      elapsed += dt;
+      const advance = (178 + Math.min(elapsed * 5, 125)) * dt;
+      distance += advance;
+      if (jumpHeight > 0 || velocity > 0) {
+        jumpHeight = Math.max(0, jumpHeight + velocity * dt);
+        velocity = jumpHeight > 0 ? velocity - 1120 * dt : 0;
+      }
+
+      if (elapsed >= nextRock) {
+        rocks.push({ x: canvas.width, width: 14 + Math.floor(Math.random() * 9), height: 15 + Math.floor(Math.random() * 13) });
+        nextRock = elapsed + 1.15 + Math.random() * .55;
+      }
+      for (const rock of rocks) rock.x -= advance;
+      rocks = rocks.filter(rock => rock.x + rock.width > 0);
+
+      const px = Math.min(115, 24 + elapsed * 108);
+      const hit = rocks.some(rock => px + 36 > rock.x + 2 && px + 10 < rock.x + rock.width - 2 && jumpHeight + 4 < rock.height);
+      if (hit) {
+        game.dataset.state = 'over';
+        button.textContent = 'Run again';
+        status.textContent = 'Run ended. Score ' + Math.floor(distance / 20) + '.';
+      }
+      paint();
+      if (!hit) window.requestAnimationFrame(tick);
+    }
+
+    function play() {
+      if (game.dataset.state === 'running') {
+        if (jumpHeight === 0 && velocity === 0) velocity = 355;
+        return;
+      }
+
+      elapsed = 0;
+      distance = 0;
+      jumpHeight = 0;
+      velocity = 0;
+      nextRock = .9;
+      previousFrame = null;
+      rocks = [];
+      game.dataset.state = 'running';
+      button.textContent = 'Jump';
+      status.textContent = 'Space or tap to jump.';
+      paint();
+      window.requestAnimationFrame(tick);
+    }
+
+    button.addEventListener('click', play);
+    canvas.addEventListener('click', () => {
+      button.focus({ preventScroll: true });
+      play();
+    });
+    paint();
+    return game;
+  }
+
+
   function run(command) {
     if (command === 'clear') {
       log.replaceChildren();
       return;
     }
+
+    if (command === 'dino') log.querySelector('.terminal-dino')?.closest('.terminal-command')?.remove();
 
     const commandLine = document.createElement('div');
     const promptLabel = document.createElement('span');
@@ -70,6 +220,8 @@
       }
       result.append('about.txt  signature.txt');
       if (command !== 'ls') result.append('  .assumptions');
+    } else if (command === 'dino') {
+      result.append(createDinoGame());
     } else if (command === 'nvidia-smi') {
       const report = document.createElement('pre');
       report.className = 'terminal-gpu-report';
