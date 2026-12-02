@@ -76,9 +76,9 @@
     const sprite = [
       '..........tttt...',
       '.........ttttttt.',
-      '........tsetttttt',
-      '........ttttttttt',
-      '........ttttd....',
+      '........tseettttt',
+      '........ttepttttt',
+      '........ttctd....',
       '........ttt......',
       't.......ttttttt..',
       'tt.....ttttt.....',
@@ -88,26 +88,33 @@
       '.....ttttttt.....',
       '......ttttt......'
     ];
-    const paper = '#f2f2ef';
-    const ink = '#292b2a';
-    const shade = '#666b67';
-    const palette = { t: ink, s: shade, e: paper, d: '#b8bbb5' };
+    const sky = '#111d21';
+    const groundInk = '#3e5e60';
+    const ink = '#8edbc3';
+    const palette = { t: ink, s: '#559d8e', e: '#fff4df', p: sky, c: '#f1a4ad', d: '#d9f3e7' };
+    const obstacleTypes = [
+      { label: 'NaN', width: 29, height: 19, color: '#f4c884', joke: 'That value was NaN. So was the landing.' },
+      { label: '404', width: 31, height: 23, color: '#efa4b3', joke: '404: Landing not found.' },
+      { label: 'OOM', width: 32, height: 25, color: '#b6c8fb', joke: 'Out of memory. Tiny arms, limited RAM.' },
+      { label: 'CSV', width: 30, height: 20, color: '#b9daa0', joke: 'The CSV had a surprise delimiter.' }
+    ];
     let elapsed = 0;
     let distance = 0;
     let jumpHeight = 0;
     let velocity = 0;
-    let nextRock = .9;
+    let nextSpawn = .9;
+    let obstacleIndex = 0;
     let previousFrame = null;
-    let rocks = [];
+    let obstacles = [];
 
     function paint() {
       const px = Math.min(115, 24 + elapsed * 108);
       const feetY = ground - 6 - jumpHeight;
       const py = feetY - sprite.length * 3;
       const stride = game.dataset.state === 'running' && jumpHeight === 0 && Math.floor(elapsed * 9) % 2;
-      ctx.fillStyle = paper;
+      ctx.fillStyle = sky;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = shade;
+      ctx.fillStyle = groundInk;
       ctx.fillRect(0, ground, canvas.width, 1);
       const groundOffset = Math.floor(distance) % 53;
       for (let x = -groundOffset; x < canvas.width; x += 53) {
@@ -130,16 +137,19 @@
       ctx.fillRect(Math.round(px + frontFoot), Math.round(feetY - 2), 3, stride ? 8 : 6);
       ctx.fillRect(Math.round(px + frontFoot), Math.round(feetY + (stride ? 4 : 2)), 6, 2);
 
-      for (const rock of rocks) {
-        const x = Math.round(rock.x);
-        ctx.fillStyle = ink;
-        ctx.fillRect(x, ground - rock.height + 5, rock.width, rock.height - 5);
-        ctx.fillRect(x + 4, ground - rock.height, rock.width - 8, 5);
-        ctx.fillStyle = shade;
-        ctx.fillRect(x + 4, ground - rock.height + 5, 3, 4);
+      ctx.font = 'bold 11px monospace';
+      ctx.textAlign = 'center';
+      for (const obstacle of obstacles) {
+        const x = Math.round(obstacle.x);
+        const top = ground - obstacle.height;
+        ctx.fillStyle = obstacle.color;
+        ctx.fillRect(x + 2, top, obstacle.width - 4, 2);
+        ctx.fillRect(x, top + 2, obstacle.width, obstacle.height - 2);
+        ctx.fillStyle = sky;
+        ctx.fillText(obstacle.label, x + obstacle.width / 2, ground - 4);
       }
 
-      ctx.fillStyle = ink;
+      ctx.fillStyle = '#e5f4ed';
       ctx.font = 'bold 15px monospace';
       ctx.textAlign = 'right';
       ctx.fillText(String(Math.floor(distance / 20)).padStart(5, '0'), canvas.width - 14, 21);
@@ -157,19 +167,20 @@
         velocity = jumpHeight > 0 ? velocity - 1120 * dt : 0;
       }
 
-      if (elapsed >= nextRock) {
-        rocks.push({ x: canvas.width, width: 14 + Math.floor(Math.random() * 9), height: 15 + Math.floor(Math.random() * 13) });
-        nextRock = elapsed + 1.15 + Math.random() * .55;
+      if (elapsed >= nextSpawn) {
+        obstacles.push({ ...obstacleTypes[obstacleIndex], x: canvas.width });
+        obstacleIndex = (obstacleIndex + 1) % obstacleTypes.length;
+        nextSpawn = elapsed + 1.15 + Math.random() * .55;
       }
-      for (const rock of rocks) rock.x -= advance;
-      rocks = rocks.filter(rock => rock.x + rock.width > 0);
+      for (const obstacle of obstacles) obstacle.x -= advance;
+      obstacles = obstacles.filter(obstacle => obstacle.x + obstacle.width > 0);
 
       const px = Math.min(115, 24 + elapsed * 108);
-      const hit = rocks.some(rock => px + 42 > rock.x + 2 && px + 13 < rock.x + rock.width - 2 && jumpHeight + 4 < rock.height);
+      const hit = obstacles.find(obstacle => px + 42 > obstacle.x + 2 && px + 13 < obstacle.x + obstacle.width - 2 && jumpHeight + 4 < obstacle.height);
       if (hit) {
         game.dataset.state = 'over';
         button.textContent = 'Run again';
-        status.textContent = 'Run ended. Score ' + Math.floor(distance / 20) + '.';
+        status.textContent = hit.joke + ' Score ' + Math.floor(distance / 20) + '.';
       }
       paint();
       if (!hit) window.requestAnimationFrame(tick);
@@ -185,9 +196,10 @@
       distance = 0;
       jumpHeight = 0;
       velocity = 0;
-      nextRock = .9;
+      nextSpawn = .9;
+      obstacleIndex = 0;
       previousFrame = null;
-      rocks = [];
+      obstacles = [];
       game.dataset.state = 'running';
       button.textContent = 'Jump';
       status.textContent = 'Space or tap to jump.';
