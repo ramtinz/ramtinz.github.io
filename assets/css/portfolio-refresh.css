@@ -416,7 +416,6 @@ html[data-theme="dark"] .page__content:has(> .portfolio-hero) {
   margin: 0;
   padding: .3rem .1rem;
   border: 0;
-  border-bottom: 1px solid var(--terminal-border);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -463,9 +462,18 @@ html[data-theme="dark"] .page__content:has(> .portfolio-hero) {
   color: #fff;
 }
 
-.portfolio-terminal :is(button, input):focus-visible {
+.portfolio-terminal button:focus-visible {
   outline: 2px solid var(--terminal-accent);
   outline-offset: 3px;
+}
+
+.terminal-entry input:focus {
+  outline: none;
+}
+
+.terminal-form:focus-within .terminal-prompt {
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
