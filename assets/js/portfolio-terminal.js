@@ -74,21 +74,24 @@
 
     const ground = 113;
     const sprite = [
-      '.........h..h..',
-      '........hh.hh..',
-      '......ffttttt..',
-      '.....fffttetto.',
-      '.....fftttttttt',
-      't...tttttttttt.',
-      'tttttttttttt...',
-      '.tttttttttt....',
-      '...ttttttt.....',
-      '....tt..tt.....'
+      '..........tttt...',
+      '.........ttttttt.',
+      '........tsetttttt',
+      '........ttttttttt',
+      '........ttttd....',
+      '........ttt......',
+      't.......ttttttt..',
+      'tt.....ttttt.....',
+      '.tt...tstttttt...',
+      '..tt.ttsttt..t...',
+      '...tttsttttt.....',
+      '.....ttttttt.....',
+      '......ttttt......'
     ];
     const paper = '#f2f2ef';
     const ink = '#292b2a';
     const shade = '#666b67';
-    const palette = { t: ink, f: shade, h: ink, e: paper, o: shade };
+    const palette = { t: ink, s: shade, e: paper, d: '#b8bbb5' };
     let elapsed = 0;
     let distance = 0;
     let jumpHeight = 0;
@@ -99,7 +102,8 @@
 
     function paint() {
       const px = Math.min(115, 24 + elapsed * 108);
-      const py = ground - 33 - jumpHeight;
+      const feetY = ground - 6 - jumpHeight;
+      const py = feetY - sprite.length * 3;
       const stride = game.dataset.state === 'running' && jumpHeight === 0 && Math.floor(elapsed * 9) % 2;
       ctx.fillStyle = paper;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -118,9 +122,13 @@
           ctx.fillRect(Math.round(px + col * 3), Math.round(py + row * 3), 3, 3);
         }
       }
-      ctx.fillStyle = palette.t;
-      ctx.fillRect(Math.round(px + 12), Math.round(py + 28), 6, stride ? 2 : 5);
-      ctx.fillRect(Math.round(px + 24), Math.round(py + 28), 6, stride ? 5 : 2);
+      ctx.fillStyle = ink;
+      const rearFoot = stride ? 18 : 21;
+      const frontFoot = stride ? 30 : 27;
+      ctx.fillRect(Math.round(px + rearFoot), Math.round(feetY - 2), 3, stride ? 6 : 8);
+      ctx.fillRect(Math.round(px + rearFoot), Math.round(feetY + (stride ? 2 : 4)), 6, 2);
+      ctx.fillRect(Math.round(px + frontFoot), Math.round(feetY - 2), 3, stride ? 8 : 6);
+      ctx.fillRect(Math.round(px + frontFoot), Math.round(feetY + (stride ? 4 : 2)), 6, 2);
 
       for (const rock of rocks) {
         const x = Math.round(rock.x);
@@ -157,7 +165,7 @@
       rocks = rocks.filter(rock => rock.x + rock.width > 0);
 
       const px = Math.min(115, 24 + elapsed * 108);
-      const hit = rocks.some(rock => px + 36 > rock.x + 2 && px + 10 < rock.x + rock.width - 2 && jumpHeight + 4 < rock.height);
+      const hit = rocks.some(rock => px + 42 > rock.x + 2 && px + 13 < rock.x + rock.width - 2 && jumpHeight + 4 < rock.height);
       if (hit) {
         game.dataset.state = 'over';
         button.textContent = 'Run again';
