@@ -524,3 +524,34 @@ html[data-theme="dark"] .page__content:has(> .portfolio-hero) {
 .terminal-gpu-note {
   margin-top: .45rem;
 }
+
+.terminal-log:has(> .terminal-command:last-child .terminal-dino) {
+  max-height: 20rem;
+}
+
+.terminal-dino {
+  margin: .55rem 0;
+}
+
+.terminal-dino canvas {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  border: 1px solid var(--terminal-border);
+  border-radius: .35rem;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+
+.terminal-dino-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: .5rem;
+}
+
+.terminal-dino-controls button {
+  min-height: 2.5rem;
+}
