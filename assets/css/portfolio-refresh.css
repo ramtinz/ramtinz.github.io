@@ -30,7 +30,38 @@ html[data-theme="dark"] .page__content a {color:#83d5e5;}
 .page__title,.portfolio-hero h1,.portfolio-card h3,.page__content h2 {font-family: "Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-weight:500; letter-spacing:-.02em;}
 html[data-theme="dark"] .portfolio-eyebrow {color:#83d5e5;}
 
-.author__avatar img {aspect-ratio:1;object-fit:cover;object-position:center 25%;}
+.author__avatar img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 25%;
+  border-color: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+@supports (backdrop-filter: blur(2px)) and (mask-composite: intersect) {
+  @media (min-width: 64em) {
+    div.author__avatar:has(> img[src$="/profile-portrait.jpeg"]) {
+      display: grid;
+      grid-template-columns: max-content;
+    }
+
+    div.author__avatar:has(> img[src$="/profile-portrait.jpeg"]) > img,
+    div.author__avatar:has(> img[src$="/profile-portrait.jpeg"])::after {
+      grid-area: 1 / 1;
+    }
+
+    div.author__avatar:has(> img[src$="/profile-portrait.jpeg"])::after {
+      content: "";
+      margin: 6px;
+      border-radius: 50%;
+      backdrop-filter: blur(2px);
+      mask-image:
+        radial-gradient(ellipse 40% 94% at 50% 49%, transparent 75%, #000 100%),
+        linear-gradient(#000 0 56%, transparent 70%);
+      mask-composite: intersect;
+      pointer-events: none;
+    }
+  }
+}
 
 strong,b {font-weight:600;}
 .pub-heading {font-weight:500;}
