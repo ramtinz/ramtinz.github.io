@@ -92,7 +92,7 @@
     const groundInk = '#3e5e60';
     const ink = '#8edbc3';
     const palette = { t: ink, s: '#559d8e', e: '#fff4df', p: sky, c: '#f1a4ad', d: '#d9f3e7' };
-    const obstaclePalette = {'y': '#ffd97b', 'o': '#ef925c', 'e': '#fff4df', 'k': '#182026', 'b': '#ab744c', 'r': '#ed9cad', 'p': '#a99be7', 'w': '#c4d2da', 'm': '#8ee4c8', 'q': '#d4ad87', 'n': '#805c54', 'v': '#a95778'};
+    const obstaclePalette = {'y': '#ffd97b', 'o': '#ef925c', 'e': '#fff4df', 'k': '#182026', 'b': '#ab744c', 'r': '#ed9cad', 'p': '#a99be7', 'w': '#c4d2da', 'm': '#8ee4c8', 'q': '#9aa5a6', 'g': '#64767d', 'n': '#805c54', 'v': '#a95778'};
     const obstacleTypes = [
       {
         name: 'a rubber duck',
@@ -148,14 +148,15 @@
         name: 'a mole',
         motion: 'peek',
         pixels: [
-          '...nnnn...',
-          '..nqqqqn..',
-          '.nqkqqkqn.',
-          '.nqqrrqqn.',
-          '.nnqqqqnn.',
-          '..nnnnnn..',
-          '.bnnbbnnb.',
-          'bbbbbbbbbb'
+          '.....gggg....',
+          '....ggggggg..',
+          '...ggggggggg.',
+          '.qggkggggggg.',
+          'rrqggggggggg.',
+          '..qqggggggg..',
+          '.e.eeggg.e.e.',
+          '.bnnbbbbnnb..',
+          'bbbbbbbbbbbbb'
         ]
       },
       {
