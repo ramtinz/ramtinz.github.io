@@ -92,12 +92,59 @@
     const groundInk = '#3e5e60';
     const ink = '#8edbc3';
     const palette = { t: ink, s: '#559d8e', e: '#fff4df', p: sky, c: '#f1a4ad', d: '#d9f3e7' };
+    const obstaclePalette = {'y': '#ffd97b', 'o': '#ef925c', 'e': '#fff4df', 'k': '#182026', 'b': '#ab744c', 'r': '#ed9cad', 'p': '#a99be7', 'w': '#c4d2da', 'm': '#8ee4c8'};
     const obstacleTypes = [
-      { kind: 'review', label: 'REV 2', width: 40, height: 23, color: '#f4c884', joke: 'Reviewer 2 wants the jump repeated with a larger dinosaur.' },
-      { kind: 'file', label: 'FINAL_v7', width: 50, height: 24, color: '#b9daa0', joke: 'The file was called FINAL_v7. That was its first lie.' },
-      { kind: 'meeting', label: '5 MIN', width: 40, height: 24, color: '#efa4b3', joke: 'The five-minute meeting had breakout rooms.' },
-      { kind: 'progress', label: '99%', width: 46, height: 20, color: '#b6c8fb', joke: 'The last 1% has its own roadmap.' }
-    ];
+      {
+        name: 'a rubber duck',
+        pixels: [
+          '....yyy....',
+          '...ykyyy...',
+          '.ooyyyyy...',
+          '...yyyy...y',
+          '....yyyy.yy',
+          '...yyyyyyyy',
+          '...yyoyyyy.',
+          '....yyyyy..'
+        ]
+      },
+      {
+        name: 'a banana peel',
+        pixels: [
+          '.....b.....',
+          '.....y.....',
+          '....yyy.y..',
+          '..byyeyyy..',
+          '.yyeyee.yb.',
+          'byy..yy..yy'
+        ]
+      },
+      {
+        name: 'a coffee mug on wheels',
+        pixels: [
+          '..bbbbbb...',
+          '..rrrrrrpp.',
+          '..reeerr.pr',
+          '..rrrrrrpp.',
+          '..rrrrrr...',
+          '...rrrr....',
+          '..pppppp...',
+          '...w..w....'
+        ]
+      },
+      {
+        name: 'a tiny UFO',
+        pixels: [
+          '.....mm.....',
+          '....mekm....',
+          '...mmmmmm...',
+          '..pppppppp..',
+          '.prpypyrprp.',
+          'pppppppppppp',
+          '..pppppppp..',
+          '....w..w....'
+        ]
+      }
+    ].map(obstacle => ({ ...obstacle, width: obstacle.pixels[0].length * 3, height: obstacle.pixels.length * 3 }));
     let elapsed = 0;
     let distance = 0;
     let jumpHeight = 0;
@@ -106,6 +153,16 @@
     let obstacleIndex = 0;
     let previousFrame = null;
     let obstacles = [];
+
+    function paintSprite(pixels, colors, x, y) {
+      for (const [row, line] of pixels.entries()) {
+        for (const [col, pixel] of [...line].entries()) {
+          if (!colors[pixel]) continue;
+          ctx.fillStyle = colors[pixel];
+          ctx.fillRect(Math.round(x + col * 3), Math.round(y + row * 3), 3, 3);
+        }
+      }
+    }
 
     function paint() {
       const px = Math.min(115, 24 + elapsed * 108);
@@ -122,13 +179,7 @@
         ctx.fillRect(x + 19, ground + 9, 1, 1);
       }
 
-      for (const [row, line] of sprite.entries()) {
-        for (const [col, pixel] of [...line].entries()) {
-          if (!palette[pixel]) continue;
-          ctx.fillStyle = palette[pixel];
-          ctx.fillRect(Math.round(px + col * 3), Math.round(py + row * 3), 3, 3);
-        }
-      }
+      paintSprite(sprite, palette, px, py);
       ctx.fillStyle = ink;
       const rearFoot = stride ? 18 : 21;
       const frontFoot = stride ? 30 : 27;
@@ -137,34 +188,8 @@
       ctx.fillRect(Math.round(px + frontFoot), Math.round(feetY - 2), 3, stride ? 8 : 6);
       ctx.fillRect(Math.round(px + frontFoot), Math.round(feetY + (stride ? 4 : 2)), 6, 2);
 
-      ctx.font = 'bold 9px monospace';
-      ctx.textAlign = 'center';
       for (const obstacle of obstacles) {
-        const x = Math.round(obstacle.x);
-        const top = ground - obstacle.height;
-        const width = obstacle.width;
-        ctx.fillStyle = obstacle.color;
-        ctx.fillRect(x + 2, top + 2, width - 4, obstacle.height - 2);
-        ctx.fillRect(x, top + 5, width, obstacle.height - 5);
-        ctx.fillStyle = sky;
-        if (obstacle.kind === 'meeting') {
-          ctx.fillRect(x + 8, top + 1, 3, 5);
-          ctx.fillRect(x + width - 11, top + 1, 3, 5);
-          ctx.fillRect(x + 3, top + 8, width - 6, 1);
-        } else if (obstacle.kind === 'file') {
-          ctx.fillRect(x + width - 9, top + 2, 8, 3);
-          ctx.fillRect(x + width - 5, top + 5, 5, 2);
-          ctx.fillText('.csv', x + width / 2, ground - 3);
-        } else if (obstacle.kind === 'review') {
-          ctx.fillRect(x + width / 2 - 6, top + 2, 12, 4);
-        } else {
-          ctx.fillRect(x + 5, ground - 6, width - 10, 3);
-          ctx.fillStyle = obstacle.color;
-          ctx.fillRect(x + width - 8, ground - 6, 3, 3);
-          ctx.fillStyle = sky;
-        }
-        const labelY = obstacle.kind === 'file' || obstacle.kind === 'progress' ? 10 : 4;
-        ctx.fillText(obstacle.label, x + width / 2, ground - labelY);
+        paintSprite(obstacle.pixels, obstaclePalette, obstacle.x, ground - obstacle.height);
       }
 
       ctx.fillStyle = '#e5f4ed';
@@ -198,7 +223,7 @@
       if (hit) {
         game.dataset.state = 'over';
         button.textContent = 'Run again';
-        status.textContent = hit.joke + ' Score ' + Math.floor(distance / 20) + '.';
+        status.textContent = 'Hit ' + hit.name + '. Score ' + Math.floor(distance / 20) + '.';
       }
       paint();
       if (!hit) window.requestAnimationFrame(tick);
