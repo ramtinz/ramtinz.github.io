@@ -16,7 +16,7 @@ redirect_from:
 
 <style>
 #work + .portfolio-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
 }
 
 #expertise + p + .portfolio-grid .portfolio-card:has(.rug-art) {
