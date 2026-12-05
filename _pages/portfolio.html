@@ -1,29 +1,65 @@
 ---
 layout: archive
-title: "Portfolio"
+title: "Work"
 permalink: /portfolio/
 author_profile: true
 ---
 
-<h2>Current focus</h2>
-<p>My work as a Senior AI/ML Architect spans:</p>
-<ul>
-<li><strong>IT infrastructure and AI sovereignty:</strong> understanding control over data, infrastructure, and model dependencies in AI architecture.</li>
-<li><strong>AI-assisted coding:</strong> applying coding assistants with attention to review, validation, and software quality.</li>
-<li><strong>Observability, DevOps, and Kubernetes:</strong> hands-on experience with monitoring, delivery, infrastructure operations, and the surrounding open-source tools.</li>
-<li><strong>AI agents:</strong> understanding tool use, workflow orchestration, and evaluation of agent behavior.</li>
-<li><strong>Foundation models and evaluation:</strong> following models for time-series forecasting, anomaly detection, and tabular prediction.</li>
-</ul>
+<div class="portfolio-stories">
+<p class="portfolio-lead">I work across biomedical research, electrical engineering, and software systems. I bring that range to decisions about what to build, what to measure, and what it takes to put a promising idea into use.</p>
 
 <h2>Selected work</h2>
-<ul>
-<li>Medical Artificial Intelligence Toolbox (MAIT): Open-source Python framework for ML workflows, model interpretability, and reproducibility.</li>
-<li>ExplaineR CRAN package: R package leveraging SHAP for explainable AI.</li>
-<li>Datasheets for AI and Medical Datasets (DAIMS): Data validation and documentation framework for medical research.</li>
-<li>ML-powered biofeedback system for personalized fatigue reduction.</li>
-<li>NLP-integrated survey platform for sentiment analysis.</li>
-<li>Development of ML models for international cohort studies in precision medicine.</li>
-<li>End-to-end AI solutions for insurance claim handling.</li>
-<li>Agile project management and reproducible research using Docker, GIT, and HPC clusters.</li>
-</ul>
 
+<section aria-labelledby="fatigue">
+<h3 id="fatigue">Eye tracking and biofeedback for fatigue</h3>
+<p>During my doctoral research at Aalborg University, I worked on how to identify fatigue during computer work early enough to do something about it. Our team built a biofeedback prototype that measured eye movements and pupil dilation and used changes in those signals to time short breaks.</p>
+<p>The design choice was to tie the intervention to a measurement we could test. We compared system-triggered and self-triggered breaks in a proof-of-concept study. That experience informs how I assess sensing products today, from whether a signal is useful under realistic conditions to whether it can guide a practical action.</p>
+<p><a href="https://doi.org/10.1371/journal.pone.0213704">Read the biofeedback study &rarr;</a></p>
+</section>
+
+<section aria-labelledby="clinical-ml">
+<h3 id="clinical-ml">Reusable tools for clinical machine learning</h3>
+<p>Clinical research teams need workflows they can reuse across studies and explanations they can inspect when a model behaves unexpectedly. I worked on both problems through open-source software.</p>
+<h4 id="mait">Medical Artificial Intelligence Toolbox (MAIT)</h4>
+<p>I co-developed MAIT, a Python toolbox that brings model development, evaluation, and interpretation into one workflow for tabular research data. The design supports classification, regression, and survival analysis, with examples that show how to apply the workflow to different study questions.</p>
+<p><a href="https://github.com/PERSIMUNE/MAIT">Explore MAIT on GitHub &rarr;</a></p>
+<h4 id="explainer">ExplaineR</h4>
+<p>I developed ExplaineR to help researchers see how model predictions are made. It groups cases with similar SHAP explanations and lets researchers trace patterns back to individual observations. That makes an explanation a starting point for a more specific question about the model or the data.</p>
+<p><a href="https://cran.r-project.org/package=explainer">View ExplaineR on CRAN &rarr;</a> · <a href="https://doi.org/10.1093/bioadv/vbae049">Read the paper &rarr;</a></p>
+</section>
+
+<section aria-labelledby="claims">
+<h3 id="claims">Claims automation across European markets</h3>
+<p>I contributed to production ML pipelines for insurance claims processing across multiple European markets. The work connected prediction to an operational workflow, where integration, monitoring, and reproducibility matter over time.</p>
+<p>It’s the kind of systems problem I enjoy. I look at where automation fits, how its outputs are used, and how the team can operate and improve the system after launch.</p>
+</section>
+
+<section aria-labelledby="engineering-range">
+<h2 id="engineering-range">From instruments to production systems</h2>
+<ul>
+<li><strong>Human measurement and behavior.</strong> Hands-on work with motion capture, force measurement, eye tracking, EEG, EMG, ECG, EOG, and activity and sleep trackers. My research draws on human psychophysiology and neuroscience, with experience in biofeedback and gamification.</li>
+<li><strong>Electrical and biomedical instrumentation.</strong> Experience with oscilloscopes, electronic circuits, and sensor-based measurement gives me a practical starting point for assessing what a prototype can reliably measure.</li>
+<li><strong>Software, AI, and platforms.</strong> I work across research software, applied ML, cloud infrastructure, platform engineering, observability, and Kubernetes. My other projects have included medical dataset documentation and validation, sentiment analysis in surveys, and predictive modeling for precision medicine cohorts.</li>
+</ul>
+</section>
+
+<section aria-labelledby="collaboration">
+<h2 id="collaboration">How I can help</h2>
+<p>I’m interested in helping research and product teams define a problem, assess technical feasibility, decide what evidence they need, and move from prototype to operation. I’m open to technical leadership, board, scientific committee, and advisory conversations across healthcare, life sciences, and other industries where measurement and engineering can improve a product or workflow.</p>
+<p><a href="/#contact">Get in touch &rarr;</a> · <a href="/publications/">Browse my publications &rarr;</a></p>
+</section>
+</div>
+
+<style>
+.portfolio-stories {
+  max-width: 70ch;
+}
+
+.portfolio-stories section {
+  margin-top: 2rem;
+}
+
+.portfolio-stories :is(h2, h3, h4)[id] {
+  scroll-margin-top: 5rem;
+}
+</style>
