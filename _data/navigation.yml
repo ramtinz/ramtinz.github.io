@@ -1,7 +1,10 @@
 main:
-  - title: "Work"
+  - title: "Projects"
     url: /portfolio/
-  - title: "Publications"
+  - title: "Research"
     url: /publications/
   - title: "About"
     url: /#about
+  - title: "Work with me"
+    url: /portfolio/#collaboration
+    cta: true
