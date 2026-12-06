@@ -120,7 +120,8 @@ author_profile: true
   scroll-margin-top: 5rem;
 }
 
-.project-visual {
+.portfolio-stories .project-visual {
+  display: block;
   margin: .85rem 0 1.15rem;
   padding: .8rem 1rem;
   border: 1px solid var(--portfolio-rule, rgba(100, 140, 150, .35));
@@ -176,5 +177,23 @@ author_profile: true
   transform: rotate(45deg);
   opacity: .6;
   content: "";
+}
+@media (max-width: 32rem) {
+  .project-visual .project-visual-steps {
+    grid-template-columns: 1fr;
+    gap: .55rem;
+  }
+
+  .project-visual-steps li {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    gap: .6rem;
+    text-align: start;
+  }
+
+  .project-visual-steps li + li::before {
+    display: none;
+  }
 }
 </style>
