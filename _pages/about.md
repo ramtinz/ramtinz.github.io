@@ -117,7 +117,7 @@ html[data-theme="dark"] :is(#expertise + p, #work) + .portfolio-grid .rug-art {
 
 
 
-My background is in biomedical engineering, with a PhD from Aalborg University. During my postdoctoral work at the Center of Excellence for Health, Immunity and Infections (CHIP) at Rigshospitalet, I worked on personalized medicine, infectious diseases, and the human gut microbiome, including predictive models for clinical outcomes and SHAP-based explanations.
+My background is in biomedical engineering, and I earned my PhD at Aalborg University. In my postdoctoral research at Rigshospitalet, I worked on using health data to predict patient outcomes and make those predictions easier to understand.
 
 I’m drawn to technologies that can improve everyday life, especially non-invasive and minimally invasive approaches. During my master’s, I explored how gamification might make biofeedback and neurofeedback more engaging for children with ADHD or autism. During my PhD, I ran experiments with younger and older adults to study how aging affects fatigue, eye movements, and performance during demanding computer work.
 
