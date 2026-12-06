@@ -10,6 +10,34 @@ author_profile: true
 
 <h2>Projects</h2>
 
+<section aria-labelledby="clinical-ml">
+<h3 id="clinical-ml">Reusable tools for clinical machine learning</h3>
+<figure class="project-visual" aria-labelledby="clinical-tools">
+  <figcaption id="clinical-tools">Independent tools for modeling and interpretation</figcaption>
+  <ul class="project-visual-tools">
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24V9m0 15h21M11 20l5-6 4 2 6-7"/><path d="M21 9h5v5"/></svg>
+      <div><strong>MAIT · Python</strong><br>Build, evaluate, and interpret models.</div>
+    </li>
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="7"/><path d="m19 19 7 7M11 14h6m-3-3v6"/></svg>
+      <div><strong>ExplaineR · R</strong><br>Group and explore prediction explanations.</div>
+    </li>
+  </ul>
+</figure>
+<h4 id="mait">Medical Artificial Intelligence Toolbox (MAIT)</h4>
+<p>I developed MAIT, a Python toolbox that brings model development, evaluation, and interpretation into one workflow for tabular research data. The design supports classification, regression, and survival analysis, with examples that show how to apply the workflow to different study questions.</p>
+<p class="project-evidence"><a href="https://pypistats.org/packages/mait-pipeline"><img src="https://img.shields.io/pypi/dm/mait-pipeline?label=PyPI%20downloads&amp;color=3986bc" alt="View MAIT’s monthly PyPI download count" width="160" height="20"></a></p>
+<p><a href="https://github.com/PERSIMUNE/MAIT">Explore MAIT on GitHub &rarr;</a> · <a href="https://github.com/PERSIMUNE/MAIT/blob/main/RESEARCH_USING_MAIT.md">See studies citing MAIT &rarr;</a></p>
+<h4 id="explainer">ExplaineR</h4>
+<p>I developed ExplaineR to help researchers see how model predictions are made. It groups cases with similar SHAP explanations and lets researchers trace patterns back to individual observations. That makes an explanation a starting point for a more specific question about the model or the data.</p>
+<p class="project-evidence"><a href="https://cranlogs.r-pkg.org/downloads/total/last-month/explainer"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcranlogs.r-pkg.org%2Fdownloads%2Ftotal%2Flast-month%2Fexplainer&amp;query=%24%5B0%5D.downloads&amp;label=CRAN%20downloads%20in%2030%20days&amp;color=3986bc" alt="View ExplaineR’s CRAN downloads over the last 30 days" width="196" height="20"></a></p>
+<p><a href="https://cran.r-project.org/package=explainer">View ExplaineR on CRAN &rarr;</a> · <a href="https://doi.org/10.1093/bioadv/vbae049">Read the paper &rarr;</a></p>
+<h4 id="daims">DAIMS · Dataset validation</h4>
+<p>DAIMS helps research teams check and document medical datasets with a 24-point checklist, automated checks, and reusable templates. Its <a href="https://github.com/PERSIMUNE/DAIMS#daims-in-research">research bibliography</a> recorded 11 citing works in November 2026.</p>
+<p><a href="https://pypi.org/project/daims-validation/">Install DAIMS from PyPI &rarr;</a> · <a href="https://github.com/PERSIMUNE/DAIMS/tree/main/examples/synthetic-clinic">Try the worked example &rarr;</a></p>
+</section>
+
 <section aria-labelledby="fatigue">
 <h3 id="fatigue">Eye tracking and biofeedback for fatigue</h3>
 <figure class="project-visual" aria-labelledby="fatigue-flow">
@@ -32,29 +60,6 @@ author_profile: true
 <p>During my doctoral research at Aalborg University, I worked on how to identify fatigue during computer work early enough to do something about it. Our team built a biofeedback prototype that measured eye movements and pupil dilation and used changes in those signals to time short breaks.</p>
 <p>The design choice was to tie the intervention to a measurement we could test. We compared system-triggered and self-triggered breaks in a proof-of-concept study. That experience informs how I assess sensing products today, from whether a signal is useful under realistic conditions to whether it can guide a practical action.</p>
 <p><a href="https://doi.org/10.1371/journal.pone.0213704">Read the biofeedback study &rarr;</a></p>
-</section>
-
-<section aria-labelledby="clinical-ml">
-<h3 id="clinical-ml">Reusable tools for clinical machine learning</h3>
-<figure class="project-visual" aria-labelledby="clinical-tools">
-  <figcaption id="clinical-tools">Two independent research tools</figcaption>
-  <ul class="project-visual-tools">
-    <li>
-      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24V9m0 15h21M11 20l5-6 4 2 6-7"/><path d="M21 9h5v5"/></svg>
-      <div><strong>MAIT · Python</strong><br>Build, evaluate, and interpret models.</div>
-    </li>
-    <li>
-      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="7"/><path d="m19 19 7 7M11 14h6m-3-3v6"/></svg>
-      <div><strong>ExplaineR · R</strong><br>Group and explore prediction explanations.</div>
-    </li>
-  </ul>
-</figure>
-<h4 id="mait">Medical Artificial Intelligence Toolbox (MAIT)</h4>
-<p>I developed MAIT, a Python toolbox that brings model development, evaluation, and interpretation into one workflow for tabular research data. The design supports classification, regression, and survival analysis, with examples that show how to apply the workflow to different study questions.</p>
-<p><a href="https://github.com/PERSIMUNE/MAIT">Explore MAIT on GitHub &rarr;</a></p>
-<h4 id="explainer">ExplaineR</h4>
-<p>I developed ExplaineR to help researchers see how model predictions are made. It groups cases with similar SHAP explanations and lets researchers trace patterns back to individual observations. That makes an explanation a starting point for a more specific question about the model or the data.</p>
-<p><a href="https://cran.r-project.org/package=explainer">View ExplaineR on CRAN &rarr;</a> · <a href="https://doi.org/10.1093/bioadv/vbae049">Read the paper &rarr;</a></p>
 </section>
 
 <section aria-labelledby="claims">
@@ -103,6 +108,13 @@ author_profile: true
 </div>
 
 <style>
+.project-evidence img {
+  vertical-align: middle;
+  width: auto;
+  max-width: 100%;
+  height: 20px;
+}
+
 .portfolio-stories {
   max-width: 70ch;
 }
