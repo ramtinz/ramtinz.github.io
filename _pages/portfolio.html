@@ -36,24 +36,19 @@ author_profile: true
 
 <section aria-labelledby="clinical-ml">
 <h3 id="clinical-ml">Reusable tools for clinical machine learning</h3>
-<figure class="project-visual" aria-labelledby="clinical-flow">
-  <figcaption id="clinical-flow">A workflow for clinical research</figcaption>
-  <ol class="project-visual-steps">
-    <li>
-      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="22" height="20" rx="3"/><path d="M5 12h22m-22 7h22m-14-7v14"/></svg>
-      <span>Start with research data</span>
-    </li>
+<figure class="project-visual" aria-labelledby="clinical-tools">
+  <figcaption id="clinical-tools">Two independent research tools</figcaption>
+  <ul class="project-visual-tools">
     <li>
       <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24V9m0 15h21M11 20l5-6 4 2 6-7"/><path d="M21 9h5v5"/></svg>
-      <span>Evaluate models with MAIT</span>
+      <div><strong>MAIT · Python</strong><br>Build, evaluate, and interpret models.</div>
     </li>
     <li>
       <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="7"/><path d="m19 19 7 7M11 14h6m-3-3v6"/></svg>
-      <span>Inspect predictions with ExplaineR</span>
+      <div><strong>ExplaineR · R</strong><br>Group and explore prediction explanations.</div>
     </li>
-  </ol>
+  </ul>
 </figure>
-<p>Clinical research teams need workflows they can reuse across studies and explanations they can inspect when a model behaves unexpectedly. I worked on both problems through open-source software.</p>
 <h4 id="mait">Medical Artificial Intelligence Toolbox (MAIT)</h4>
 <p>I developed MAIT, a Python toolbox that brings model development, evaluation, and interpretation into one workflow for tabular research data. The design supports classification, regression, and survival analysis, with examples that show how to apply the workflow to different study questions.</p>
 <p><a href="https://github.com/PERSIMUNE/MAIT">Explore MAIT on GitHub &rarr;</a></p>
@@ -158,7 +153,8 @@ author_profile: true
   line-height: 1.4;
 }
 
-.project-visual-steps svg {
+.project-visual-steps svg,
+.project-visual-tools svg {
   width: 2rem;
   height: 2rem;
   padding: .2rem;
@@ -178,7 +174,33 @@ author_profile: true
   opacity: .6;
   content: "";
 }
+.project-visual .project-visual-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-visual .project-visual-tools li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: .65rem;
+  align-items: start;
+  margin: 0;
+  padding: .65rem;
+  border: 1px solid var(--portfolio-rule, rgba(100, 140, 150, .35));
+  border-radius: .5rem;
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
 @media (max-width: 32rem) {
+  .project-visual .project-visual-tools {
+    grid-template-columns: 1fr;
+  }
+
   .project-visual .project-visual-steps {
     grid-template-columns: 1fr;
     gap: .55rem;
