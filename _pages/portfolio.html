@@ -12,6 +12,23 @@ author_profile: true
 
 <section aria-labelledby="fatigue">
 <h3 id="fatigue">Eye tracking and biofeedback for fatigue</h3>
+<figure class="project-visual" aria-labelledby="fatigue-flow">
+  <figcaption id="fatigue-flow">How the biofeedback prototype worked</figcaption>
+  <ol class="project-visual-steps">
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16s5-7 13-7 13 7 13 7-5 7-13 7S3 16 3 16Z"/><circle cx="16" cy="16" r="3"/></svg>
+      <span>Record eye signals</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h6l3-7 5 13 3-6h9"/></svg>
+      <span>Estimate fatigue</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="22" height="22" rx="5"/><path d="M13 11v10m6-10v10"/></svg>
+      <span>Prompt a break</span>
+    </li>
+  </ol>
+</figure>
 <p>During my doctoral research at Aalborg University, I worked on how to identify fatigue during computer work early enough to do something about it. Our team built a biofeedback prototype that measured eye movements and pupil dilation and used changes in those signals to time short breaks.</p>
 <p>The design choice was to tie the intervention to a measurement we could test. We compared system-triggered and self-triggered breaks in a proof-of-concept study. That experience informs how I assess sensing products today, from whether a signal is useful under realistic conditions to whether it can guide a practical action.</p>
 <p><a href="https://doi.org/10.1371/journal.pone.0213704">Read the biofeedback study &rarr;</a></p>
@@ -19,9 +36,26 @@ author_profile: true
 
 <section aria-labelledby="clinical-ml">
 <h3 id="clinical-ml">Reusable tools for clinical machine learning</h3>
+<figure class="project-visual" aria-labelledby="clinical-flow">
+  <figcaption id="clinical-flow">A workflow for clinical research</figcaption>
+  <ol class="project-visual-steps">
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="22" height="20" rx="3"/><path d="M5 12h22m-22 7h22m-14-7v14"/></svg>
+      <span>Start with research data</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24V9m0 15h21M11 20l5-6 4 2 6-7"/><path d="M21 9h5v5"/></svg>
+      <span>Evaluate models with MAIT</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="14" r="7"/><path d="m19 19 7 7M11 14h6m-3-3v6"/></svg>
+      <span>Inspect predictions with ExplaineR</span>
+    </li>
+  </ol>
+</figure>
 <p>Clinical research teams need workflows they can reuse across studies and explanations they can inspect when a model behaves unexpectedly. I worked on both problems through open-source software.</p>
 <h4 id="mait">Medical Artificial Intelligence Toolbox (MAIT)</h4>
-<p>I co-developed MAIT, a Python toolbox that brings model development, evaluation, and interpretation into one workflow for tabular research data. The design supports classification, regression, and survival analysis, with examples that show how to apply the workflow to different study questions.</p>
+<p>I developed MAIT, a Python toolbox that brings model development, evaluation, and interpretation into one workflow for tabular research data. The design supports classification, regression, and survival analysis, with examples that show how to apply the workflow to different study questions.</p>
 <p><a href="https://github.com/PERSIMUNE/MAIT">Explore MAIT on GitHub &rarr;</a></p>
 <h4 id="explainer">ExplaineR</h4>
 <p>I developed ExplaineR to help researchers see how model predictions are made. It groups cases with similar SHAP explanations and lets researchers trace patterns back to individual observations. That makes an explanation a starting point for a more specific question about the model or the data.</p>
@@ -30,6 +64,23 @@ author_profile: true
 
 <section aria-labelledby="claims">
 <h3 id="claims">Claims automation across European markets</h3>
+<figure class="project-visual" aria-labelledby="claims-flow">
+  <figcaption id="claims-flow">How predictions fit into claims processing</figcaption>
+  <ol class="project-visual-steps">
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h11l5 5v19H8V4Z"/><path d="M19 4v6h5M12 15h8m-8 5h8"/></svg>
+      <span>Claims data</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16h7m10 0h7M16 5v6m0 10v6"/><path d="m16 10 6 6-6 6-6-6 6-6Z"/></svg>
+      <span>Model predictions</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h9m0 0v-7h10m-10 7v7h10m-3-17 3 3-3 3m0 8 3 3-3 3"/></svg>
+      <span>Operational workflow</span>
+    </li>
+  </ol>
+</figure>
 <p>I contributed to production ML pipelines for insurance claims processing across multiple European markets. The work connected prediction to an operational workflow, where integration, monitoring, and reproducibility matter over time.</p>
 <p>It’s the kind of systems problem I enjoy. I look at where automation fits, how its outputs are used, and how the team can operate and improve the system after launch.</p>
 </section>
@@ -67,5 +118,63 @@ author_profile: true
 
 .portfolio-stories :is(h2, h3, h4)[id] {
   scroll-margin-top: 5rem;
+}
+
+.project-visual {
+  margin: .85rem 0 1.15rem;
+  padding: .8rem 1rem;
+  border: 1px solid var(--portfolio-rule, rgba(100, 140, 150, .35));
+  border-radius: .75rem;
+  background: var(--portfolio-surface, rgba(116, 158, 170, .06));
+}
+
+.project-visual figcaption {
+  margin: 0 0 .65rem;
+  color: inherit;
+  font-size: .82rem;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.project-visual .project-visual-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-visual-steps li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .4rem;
+  margin: 0;
+  text-align: center;
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+.project-visual-steps svg {
+  width: 2rem;
+  height: 2rem;
+  padding: .2rem;
+  border-radius: .45rem;
+  background: var(--portfolio-art-surface, rgba(116, 158, 170, .15));
+}
+
+.project-visual-steps li + li::before {
+  position: absolute;
+  top: .8rem;
+  inset-inline-start: -.6rem;
+  width: .32rem;
+  height: .32rem;
+  border-block-start: 1px solid currentColor;
+  border-inline-end: 1px solid currentColor;
+  transform: rotate(45deg);
+  opacity: .6;
+  content: "";
 }
 </style>
