@@ -10,7 +10,7 @@
   const typing = terminal.querySelector('.terminal-typing');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const responses = new Map([
-    ['whoami', 'ramtin'],
+    ['whoami', 'Ramtin Z. Marandi · AI/ML architect & research scientist · Copenhagen'],
     ['pwd', '/home/ramtin'],
     ['cat about.txt', 'I’m an AI/ML architect and research scientist with over 10 years of experience in Denmark across academic research and industry.\n\nI design, integrate, and operate AI models within larger software and cloud systems.\n\nI’m open to board, scientific committee, and technical advisory roles.'],
     ['cat .assumptions', '“It works” is the start of the investigation.'],
@@ -53,7 +53,7 @@
 
     const canvas = document.createElement('canvas');
     canvas.width = 480;
-    canvas.height = 144;
+    canvas.height = 176;
     canvas.setAttribute('aria-hidden', 'true');
     const ctx = canvas.getContext('2d');
     if (!ctx) {
@@ -72,7 +72,34 @@
     controls.append(button, status);
     game.append(canvas, controls);
 
-    const ground = 113;
+    const ground = 143;
+    let best = 0;
+    try { best = Number(localStorage.getItem('harbour-best')) || 0; } catch {}
+    const pause = document.createElement('button');
+    pause.type = 'button';
+    pause.textContent = 'Pause';
+    pause.hidden = true;
+    controls.insertBefore(pause,status);
+    let frame;
+    function togglePause(){
+      if(game.dataset.state==='running'){
+        window.cancelAnimationFrame(frame);
+        game.dataset.state='paused';
+        pause.textContent='Resume';
+        button.disabled=true;
+        status.textContent='Run paused.';
+      } else if(game.dataset.state==='paused'){
+        previousFrame=null;
+        game.dataset.state='running';
+        pause.textContent='Pause';
+        button.disabled=false;
+        button.focus({preventScroll:true});
+        status.textContent='Space or tap to jump.';
+        frame=window.requestAnimationFrame(tick);
+      }
+      paint();
+    }
+    pause.addEventListener('click',togglePause);
     const sprite = [
       '..........tttt...',
       '.........ttttttt.',
@@ -88,10 +115,9 @@
       '.....ttttttt.....',
       '......ttttt......'
     ];
-    const sky = '#111d21';
-    const groundInk = '#3e5e60';
-    const ink = '#8edbc3';
-    const palette = { t: ink, s: '#559d8e', e: '#fff4df', p: sky, c: '#f1a4ad', d: '#d9f3e7' };
+    const sky = '#081630';
+    const ink = '#9eeaff';
+    const palette = { t: ink, s: '#3e9bc7', e: '#fff4df', p: sky, c: '#ff9258', d: '#d9f3e7' };
     const obstaclePalette = {'y': '#ffd97b', 'o': '#ef925c', 'e': '#fff4df', 'k': '#182026', 'b': '#ab744c', 'r': '#ed9cad', 'p': '#a99be7', 'w': '#c4d2da', 'm': '#8ee4c8', 'q': '#9aa5a6', 'g': '#64767d', 'n': '#805c54', 'v': '#a95778'};
     const obstacleTypes = [
       {
@@ -213,21 +239,87 @@
       }
     }
 
+    // Pixel-art harbour layers move at different rates as the runner advances.
+    function harbour() {
+      const box = (x,y,w,h,colour) => {
+        ctx.fillStyle = colour;
+        ctx.fillRect(Math.round(x),Math.round(y),w,h);
+      };
+      const skyFill=ctx.createLinearGradient(0,0,0,115);
+      skyFill.addColorStop(0,'#101d49');
+      skyFill.addColorStop(.55,'#625792');
+      skyFill.addColorStop(1,'#ff977a');
+      box(0,0,480,176,skyFill);
+      for(let i=0;i<55;i++){
+        const x=(i*173+480-(distance*.012)%480)%480;
+        box(x,5+(i*29)%65,i%7?1:2,1,'#c7deff');
+      }
+      for(let y=-15;y<=15;y++){
+        const span=Math.round(Math.sqrt(225-y*y));
+        box(355-span,47+y,span*2,1,'#ffe5bd');
+      }
+      for(let i=0;i<7;i++){
+        const x=(i*91+590-(distance*.038)%590)%590-55,y=32+(i*23)%40;
+        box(x,y,55,2,'#b495b5');box(x+9,y-3,29,3,'#b495b5');
+      }
+      for(let i=0;i<24;i++){
+        const x=(i*24+576-(distance*.08)%576)%576-48;
+        const y=80+(i*13)%18;
+        box(x,y,25,114-y,'#464879');
+        if(i%6===1){
+          box(x+5,y-14,12,16,'#333a68');
+          for(let j=0;j<6;j++)box(x+5+j,y-14-j*4,12-j*2,4,'#333a68');
+          box(x+10,y-45,1,14,'#ffc386');
+        }
+      }
+      const walls=['#905076','#416086','#a96669','#695383','#486e8c','#ad695a'];
+      for(let i=0;i<18;i++){
+        const x=(i*32+576-(distance*.17)%576)%576-48;
+        const y=83+(i*7)%17,wall=walls[i%6];
+        box(x,y,31,116-y,wall);
+        box(x+23,y-13,4,12,'#273557');
+        for(let j=0;j<8;j++){
+          box(x+j*2,y-j-1,31-j*4,1,'#23345c');
+          box(x+5+j,y-j,20-j*2,1,wall);
+        }
+        for(let row=0;row<3;row++)for(let col=0;col<4;col++){
+          if(y+row*9<109)box(x+3+col*7,y+3+row*9,3,5,(row+col+i)%3?'#293964':'#ffce94');
+        }
+      }
+      box(0,115,480,28,'#224670');
+      for(let i=0;i<112;i++)box((i*37+504-(distance*.21)%504)%504-16,116+(i*7)%24,3+i%13,1,i%4?'#38648a':'#d59288');
+      for(let i=0;i<3;i++){
+        const x=(i*192+576-(distance*.31)%576)%576-54;
+        box(x,122,46,3,'#142444');box(x+4,125,38,3,'#142444');
+        box(x+17,88,1,36,'#142444');
+        for(let j=0;j<12;j++)box(x+19,94+j*2,1+j,2,'#dbbcc1');
+      }
+      box(0,ground,480,33,'#0e1c38');box(0,ground,480,3,'#ffbe8e');
+      for(let i=0;i<17;i++){
+        const x=i*32-Math.floor(distance%32);
+        box(x,ground+4,30,6,'#374968');box(x-13,ground+12,30,6,'#243553');
+        box(x+6,ground+5,9,1,'#607292');
+      }
+    }
+
     function paint() {
       const px = Math.min(115, 24 + elapsed * 108);
       const feetY = ground - 6 - jumpHeight;
       const py = feetY - sprite.length * 3;
       const stride = game.dataset.state === 'running' && jumpHeight === 0 && Math.floor(elapsed * 9) % 2;
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = groundInk;
-      ctx.fillRect(0, ground, canvas.width, 1);
-      const groundOffset = Math.floor(distance) % 53;
-      for (let x = -groundOffset; x < canvas.width; x += 53) {
-        ctx.fillRect(x + 7, ground + 5, 3, 1);
-        ctx.fillRect(x + 19, ground + 9, 1, 1);
+      harbour();
+      ctx.fillStyle = '#091b36';
+      ctx.fillRect(Math.round(px+7),ground-1,39,2);
+      if (jumpHeight===0 && game.dataset.state==='running'){
+        for(let i=0;i<6;i++) {
+          const u=(elapsed*2+i/6)%1;
+          ctx.fillStyle=i%2?'#ffcd90':'#a2d6f5';
+          ctx.fillRect(Math.round(px+14-44*u),ground-3-Math.round(u*(i%3+1)*4),3,2);
+        }
       }
-
+      ctx.fillStyle='#ff965c';
+      ctx.fillRect(Math.round(px+11),Math.round(py+16),21,4);
+      ctx.fillRect(Math.round(px+6),Math.round(py+(stride?14:18)),8,4);
       paintSprite(sprite, palette, px, py);
       ctx.fillStyle = ink;
       const rearFoot = stride ? 18 : 21;
@@ -243,10 +335,26 @@
         paintSprite(pixels, obstaclePalette, obstacle.x, ground - obstacle.height + obstacle.dip, ground);
       }
 
-      ctx.fillStyle = '#e5f4ed';
+      ctx.fillStyle = '#f1f8ff';
+      ctx.textAlign='left';
+      ctx.font='bold 11px monospace';
+      ctx.fillText('HARBOUR RUN',12,17);
+      ctx.textAlign='right';
+      ctx.fillText('BEST '+String(best).padStart(5,'0'),393,17);
+      if(game.dataset.state!=='running'){
+        const title={ready:'READY TO RUN',over:'RUN OVER',paused:'PAUSED'}[game.dataset.state];
+        ctx.fillStyle='#0a1934eb';
+        ctx.fillRect(151,51,178,42);
+        ctx.fillStyle='#ffbc8f';
+        ctx.fillRect(151,51,178,2);
+        ctx.fillStyle='#f1f8ff';
+        ctx.font='bold 17px monospace';
+        ctx.textAlign='center';
+        ctx.fillText(title,240,78);
+      }
       ctx.font = 'bold 15px monospace';
       ctx.textAlign = 'right';
-      ctx.fillText(String(Math.floor(distance / 20)).padStart(5, '0'), canvas.width - 14, 21);
+      ctx.fillText(String(Math.floor(distance / 20)).padStart(5, '0'), canvas.width - 12, 18);
     }
 
     function tick(now) {
@@ -279,14 +387,18 @@
       const hit = obstacles.find(obstacle => px + 42 > obstacle.x + 2 && px + 13 < obstacle.x + obstacle.width - 2 && jumpHeight + 4 < obstacle.height - obstacle.dip);
       if (hit) {
         game.dataset.state = 'over';
+        pause.hidden = true;
+        best=Math.max(best,Math.floor(distance/20));
+        try { localStorage.setItem('harbour-best',String(best)); } catch {}
         button.textContent = 'Run again';
         status.textContent = 'Hit ' + hit.name + '. Score ' + Math.floor(distance / 20) + '.';
       }
       paint();
-      if (!hit) window.requestAnimationFrame(tick);
+      if (!hit) frame=window.requestAnimationFrame(tick);
     }
 
     function play() {
+      if(game.dataset.state==='paused'){togglePause();return;}
       if (game.dataset.state === 'running') {
         if (jumpHeight === 0 && velocity === 0) velocity = 355;
         return;
@@ -302,13 +414,20 @@
       previousFrame = null;
       obstacles = [];
       game.dataset.state = 'running';
+      pause.hidden=false;
       button.textContent = 'Jump';
       status.textContent = 'Space or tap to jump.';
       paint();
-      window.requestAnimationFrame(tick);
+      frame=window.requestAnimationFrame(tick);
     }
 
-    button.addEventListener('click', play);
+    button.addEventListener('click', () => {button.focus({preventScroll:true});play();});
+    button.addEventListener('keydown', event => {
+      if(event.code==='Space'||event.code==='ArrowUp'){
+        event.preventDefault();
+        if(!event.repeat)play();
+      }
+    });
     canvas.addEventListener('click', () => {
       button.focus({ preventScroll: true });
       play();
@@ -365,6 +484,11 @@
     entry.append(commandLine, result);
     log.append(entry);
     log.scrollTop = log.scrollHeight;
+    if(command==='dino'){
+      const active=entry.querySelector('.terminal-dino');
+      active.scrollIntoView({block:'nearest'});
+      active.querySelector('button')?.focus({preventScroll:true});
+    }
   }
 
   function stopDemo() {
@@ -406,7 +530,7 @@
     stopDemo();
     run(command);
     input.value = '';
-    input.focus();
+    if(command!=='dino') input.focus();
   });
 
   terminal.querySelector('.terminal-shortcuts').addEventListener('click', event => {
