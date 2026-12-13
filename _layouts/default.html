@@ -1,31 +1,40 @@
 ---
-layout: compress
 ---
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="{{ site.title }}">
+  <link rel="stylesheet" href="/assets/css/portfolio.css?v={{ site.time | date: '%s' }}">
+  <script>
+    try { if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.classList.add('dark') } catch(e) {}
+  </script>
+</head>
+<body>
+  {% include portfolio-header.html %}
+  {% if page.homepage %}
+  <main>{{ content }}</main>
+  {% elsif page.directory %}
+  <main class="directory">
+    <div class="label"><a href="/">Home</a> / {{ page.directory }}</div>
+    <h1>{{ page.title }}</h1>
     {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
-  </body>
+  </main>
+  {% else %}
+  <main class="directory secondary">{{ content }}</main>
+  {% endif %}
+  {% include portfolio-footer.html %}
+  <script>
+    document.getElementById('theme').onclick = function(){
+      const dark = document.documentElement.classList.toggle('dark')
+      try { localStorage.setItem('portfolio-theme', dark ? 'dark' : 'light') } catch(e) {}
+    }
+  </script>
+  {% if page.homepage %}<script src="/assets/js/portfolio-home.js?v={{ site.time | date: '%s' }}"></script>{% endif %}
+  {% unless page.homepage or page.directory %}{% include footer/custom.html %}{% endunless %}
+  {% include analytics.html %}
+</body>
 </html>
