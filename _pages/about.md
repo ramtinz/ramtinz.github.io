@@ -183,4 +183,4 @@ I am open to senior AI leadership, board, scientific committee, and technical ad
 
 I would also welcome conversations about co-founding a venture with complementary partners. For me, that starts with a worthwhile problem, a sound idea, and people willing to test it carefully and build something useful together.
 
-For conversations about AI/ML architecture, sovereign AI, AI-assisted development, agents, model evaluation, or applied research, reach me via [email](mailto:ramtin.zargari@gmail.com), [LinkedIn](https://www.linkedin.com/in/rzm/), or [GitHub](https://github.com/ramtinz/).
+[Email](mailto:ramtin.zargari@gmail.com) or [LinkedIn](https://www.linkedin.com/in/rzm/)
