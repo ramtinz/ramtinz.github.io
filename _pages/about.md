@@ -156,7 +156,6 @@ html[data-theme="dark"] :is(#expertise + p, #work) + .portfolio-grid .rug-art {
     <button type="button" data-command="whoami">whoami</button>
     <button type="button" data-command="ls">ls</button>
     <button type="button" data-command="cat about.txt">cat about.txt</button>
-    <button type="button" data-command="cat signature.txt">cat signature.txt</button>
     <button type="button" data-command="help">help</button>
   </div>
 </section>
@@ -177,7 +176,7 @@ When I enter a new field, I listen to the people who know it well and look close
 
 In industry, I have developed and maintained AI systems in regulated environments, focusing on scalable pipelines, monitoring, and reproducibility. This experience shapes how I assess new AI capabilities: through their reliability, transparency, and usefulness in practice.
 
-<h3 id="contact">Leadership, advisory roles & new ventures</h3>
+<h3 id="contact">Leadership &amp; advisory</h3>
 
 Alongside my technical work, I have contributed to open-source projects, published and reviewed scientific research, and advised and supervised researchers and technical specialists, including data scientists.
 

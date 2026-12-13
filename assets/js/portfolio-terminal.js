@@ -23,7 +23,7 @@
     ['man ramtin', 'SYNOPSIS\nAsk a question. Check the baseline. Ask a better question.'],
     ['find . -name meaning', './work_in_progress/meaning'],
     ['sudo', 'Permission denied. Confidence is not a credential.'],
-    ['help', 'Explore: whoami · pwd · ls · cat about.txt · cat signature.txt\nEngineering: nvidia-smi · kubectl get pods · git status · pytest · pip list · jupyter lab\nShell: ls -a · uptime · man ramtin · sudo · clear\nGame: dino']
+    ['help', 'Explore: whoami · pwd · ls · cat about.txt\nEngineering: nvidia-smi · kubectl get pods · git status · pytest · pip list · jupyter lab\nShell: ls -a · uptime · man ramtin · sudo · clear\nGame: dino']
   ]);
   const gpuReport = [
     "+-------------------------------------------------------------------------+",
@@ -342,7 +342,7 @@
         link.textContent = label;
         result.append(link, '  ');
       }
-      result.append('about.txt  signature.txt');
+      result.append('about.txt');
       if (command !== 'ls') result.append('  .assumptions');
     } else if (command === 'dino') {
       result.append(createDinoGame());
@@ -356,12 +356,6 @@
       note.className = 'terminal-gpu-note';
       note.textContent = 'Simulated telemetry. The cursor insisted on dedicated hardware.';
       result.append(report, note);
-    } else if (command === 'cat signature.txt') {
-      const persian = document.createElement('bdi');
-      persian.lang = 'fa';
-      persian.dir = 'rtl';
-      persian.textContent = 'رامتین';
-      result.append('Ramtin · ', persian, '\nThe six letters of my first name are hidden in the portfolio illustrations.');
     } else {
       result.textContent = responses.get(command) ?? 'Command not found. Type help for available commands.';
     }
