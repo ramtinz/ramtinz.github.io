@@ -1,7 +1,6 @@
-<footer><span>© {{ site.time | date: "%Y" }} Ramtin Zargari Marandi</span><a href="mailto:ramtin.zargari@gmail.com">ramtin.zargari@gmail.com</a><a href="https://www.linkedin.com/in/rzm/">LinkedIn ↗</a><a href="https://orcid.org/0000-0001-9233-1656">ORCID ↗</a><a href="https://www.researchgate.net/profile/Ramtin-Zargari-Marandi">ResearchGate ↗</a><a href="#">Back to top ↑</a></footer>
+<footer><span>© {{ site.time | date: "%Y" }} Ramtin Zargari Marandi</span><a href="mailto:ramtin.zargari@gmail.com">Email</a><a href="https://www.linkedin.com/in/rzm/">LinkedIn ↗</a><a href="https://orcid.org/0000-0001-9233-1656">ORCID ↗</a><a href="https://www.researchgate.net/profile/Ramtin-Zargari-Marandi">ResearchGate ↗</a><a href="#">Back to top ↑</a></footer>
 <div class="credits">
-  {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>, a fork of <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.<br />
-  Site last updated {{ "now" | date: '%Y-%m-%d' }}
+  Last updated {{ site.time | date: '%d %B %Y' }}
 </div>
 
 {% if site.analytics.provider == "custom" and page.analytics != false %}
