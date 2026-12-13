@@ -318,10 +318,6 @@ summary::-webkit-details-marker{display:none}
   margin-top: .45rem;
 }
 
-.terminal-log:has(> .terminal-command:last-child .terminal-dino) {
-  max-height: 20rem;
-}
-
 .terminal-dino {
   margin: .55rem 0;
 }
@@ -428,7 +424,7 @@ body>footer{padding:32px 0 16px;flex-wrap:wrap;gap:16px}
 .lights{width:9px;height:9px;margin-right:28px;background:#ff9765;box-shadow:14px 0 #fbd391,28px 0 #91c9ff;border-radius:50%}
 .sandbox-label{margin-left:auto;font-size:12px;color:#c1d9ff}
 .terminal-screen{padding:20px}
-.terminal-log:has(.terminal-dino){max-height:min(65vh,680px)}
+.terminal-log:has(.terminal-dino){max-height:clamp(480px,65vh,680px)}
 .terminal-dino{margin-inline:auto;max-width:900px}
 .terminal-dino canvas{max-width:none;aspect-ratio:480/176;touch-action:manipulation}
 .terminal-shortcuts button[data-command=dino],.terminal-dino-controls button:first-child{background:#b6dcff;color:#0a1934;font-weight:bold}
